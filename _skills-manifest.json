@@ -1,0 +1,108 @@
+{
+  "_comment": "Manifest of externally-installed Claude Code skills, used by _update-skills.ps1 to check for and apply upstream updates. Each entry maps a GitHub repo+subpath to the local folder(s) under ~/.claude/skills.",
+  "sources": [
+    {
+      "name": "threejs-skills",
+      "repo": "https://github.com/cloudai-x/threejs-skills.git",
+      "mode": "all-subfolders",
+      "repoSubpath": "skills",
+      "destPrefix": ""
+    },
+    {
+      "name": "gsap-skills",
+      "repo": "https://github.com/greensock/gsap-skills.git",
+      "mode": "all-subfolders",
+      "repoSubpath": "skills",
+      "destPrefix": ""
+    },
+    {
+      "name": "design-dna",
+      "repo": "https://github.com/zanwei/design-dna.git",
+      "mode": "whole-repo-as-single-skill",
+      "repoSubpath": ".",
+      "dest": "design-dna"
+    },
+    {
+      "name": "motion-design-skill",
+      "repo": "https://github.com/lottiefiles/motion-design-skill.git",
+      "mode": "single",
+      "repoSubpath": "skills/motion-design",
+      "dest": "motion-design"
+    },
+    {
+      "name": "genjutsu",
+      "repo": "https://github.com/AThevon/genjutsu.git",
+      "mode": "all-subfolders",
+      "repoSubpath": "skills",
+      "destPrefix": ""
+    },
+    {
+      "name": "founder-skill",
+      "repo": "https://github.com/Jakeschincariol/founder-skill.git",
+      "mode": "glob-subfolders",
+      "repoSubpath": "skills",
+      "glob": "founder-*"
+    },
+    {
+      "name": "playwright-skill",
+      "repo": "https://github.com/lackeyjb/playwright-skill.git",
+      "mode": "single",
+      "repoSubpath": "skills/playwright-skill",
+      "dest": "playwright-skill"
+    },
+    {
+      "name": "headroom",
+      "repo": "https://github.com/headroomlabs-ai/headroom.git",
+      "mode": "single",
+      "repoSubpath": "skills/headroom",
+      "dest": "headroom",
+      "note": "Skill file only; the full headroom CLI/proxy/plugin hooks were deliberately NOT installed."
+    },
+    {
+      "name": "humanizer",
+      "repo": "https://github.com/blader/humanizer.git",
+      "mode": "single",
+      "repoSubpath": "skills/humanizer",
+      "dest": "humanizer"
+    },
+    {
+      "name": "marketingskills",
+      "repo": "https://github.com/coreyhaines31/marketingskills.git",
+      "mode": "all-subfolders",
+      "repoSubpath": "skills",
+      "destPrefix": ""
+    },
+    {
+      "name": "mattpocock-skills",
+      "repo": "https://github.com/mattpocock/skills.git",
+      "mode": "all-subfolders-multi-root",
+      "repoSubpaths": ["skills/engineering", "skills/productivity"],
+      "destPrefix": ""
+    },
+    {
+      "name": "caveman",
+      "repo": "https://github.com/JuliusBrussee/caveman.git",
+      "mode": "single",
+      "repoSubpath": "skills/caveman",
+      "dest": "caveman",
+      "note": "Only the terse-style skill was installed; the proxy/CLI/plugin hooks and the other 24 caveman-* skills were deliberately NOT installed."
+    },
+    {
+      "name": "superpowers",
+      "repo": "https://github.com/obra/superpowers.git",
+      "mode": "all-subfolders",
+      "repoSubpath": "skills",
+      "destPrefix": "",
+      "note": "Plugin hooks (SessionStart etc.) were deliberately NOT registered; only the skills/ folder was copied."
+    },
+    {
+      "name": "Claude-BugHunter",
+      "repo": "https://github.com/elementalsouls/Claude-BugHunter.git",
+      "mode": "all-subfolders",
+      "repoSubpath": "skills",
+      "destPrefix": "",
+      "renameOnConflict": { "grill-me": "bughunter-grill-me" },
+      "note": "Skills only; the bundled HackerOne MCP server and shell rc modifications were deliberately NOT installed. grill-me is renamed to bughunter-grill-me because mattpocock-skills already ships an unrelated skill of the same name."
+    }
+  ]
+}
