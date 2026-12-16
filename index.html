@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gudang Skill Claude Code</title>
+<meta name="claude:search" content="Katalog 14 paket skill dan plugin Claude Code yang terinstal (Three.js, GSAP, GSAP, genjutsu, founder-skill, marketingskills, superpowers, Claude-BugHunter, dll), dengan link GitHub, fungsi, cara pakai dan status auto-update. Terasa seperti panel arsenal developer / rak katalog alat, bisa dicari dan difilter per koleksi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: a dark developer-arsenal panel. Sticky header with search/filter chips,
+     below it a scanned grid of collection cards (summary first), each with an expandable
+     full skill list. Tools-and-dashboards treatment: scanned, not read top-to-bottom. */
+  :root {
+    --bg: #f3f1ec;
+    --surface: #ffffff;
+    --surface-2: #ece8df;
+    --border: #d9d3c6;
+    --text: #231f1a;
+    --text-dim: #6b6358;
+    --accent: #b5742a;
+    --accent-ink: #ffffff;
+    --accent-soft: #f1e2cc;
+    --good: #3f7a4f;
+    --good-soft: #e3efe4;
+    --warn: #a3700c;
+    --warn-soft: #f6ecd8;
+    --danger: #a3362a;
+    --danger-soft: #f6e2de;
+    --chip-bg: #ece8df;
+    --font-display: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --font-body: "Figtree", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17140f;
+      --surface: #211d17;
+      --surface-2: #28231b;
+      --border: #3a3326;
+      --text: #f1ece0;
+      --text-dim: #a89a80;
+      --accent: #e3a455;
+      --accent-ink: #1b1409;
+      --accent-soft: #3a2c16;
+      --good: #7fcf92;
+      --good-soft: #1e3122;
+      --warn: #e3b35b;
+      --warn-soft: #3a2e14;
+      --danger: #e78579;
+      --danger-soft: #3a2017;
+      --chip-bg: #28231b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17140f;
+    --surface: #211d17;
+    --surface-2: #28231b;
+    --border: #3a3326;
+    --text: #f1ece0;
+    --text-dim: #a89a80;
+    --accent: #e3a455;
+    --accent-ink: #1b1409;
+    --accent-soft: #3a2c16;
+    --good: #7fcf92;
+    --good-soft: #1e3122;
+    --warn: #e3b35b;
+    --warn-soft: #3a2e14;
+    --danger: #e78579;
+    --danger-soft: #3a2017;
+    --chip-bg: #28231b;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+  a { color: var(--accent); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0 14px;
+  }
+  .top-inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.6vw, 26px);
+    margin: 0; letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .stats { font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .stats b { color: var(--text); }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #search {
+    flex: 1 1 220px; min-width: 180px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-family: var(--font-body); font-size: 14px;
+    padding: 9px 12px;
+  }
+  #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip-filter {
+    font-family: var(--font-display); font-size: 11px; cursor: pointer; user-select: none;
+    padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--chip-bg); color: var(--text-dim);
+  }
+  .chip-filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .chip-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  main { padding-top: 22px; display: grid; gap: 18px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px 18px;
+  }
+  .card.hidden { display: none; }
+  .card-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+  .card h2 { font-family: var(--font-display); font-size: 18px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .card h2 a { color: var(--text); text-decoration: none; }
+  .card h2 a:hover { color: var(--accent); }
+  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; font-family: var(--font-display); color: var(--text-dim); margin-top: 4px; }
+  .badge { padding: 2px 8px; border-radius: 6px; background: var(--chip-bg); border: 1px solid var(--border); }
+  .skillcount { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .purpose { margin: 12px 0 10px; color: var(--text); font-size: 14.5px; max-width: 68ch; }
+
+  .section-label { font-family: var(--font-display); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 14px 0 6px; }
+  ul.bullets { margin: 0; padding-left: 18px; font-size: 14px; }
+  ul.bullets li { margin: 3px 0; }
+
+  .usage-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; font-size: 13.5px; margin-top: 4px;
+  }
+  .usage-box code { font-family: var(--font-display); font-size: 12.5px; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
+  .usage-box .ex { display: block; margin-top: 6px; font-style: italic; color: var(--text-dim); }
+
+  .note {
+    display: flex; gap: 8px; align-items: flex-start;
+    border-radius: 10px; padding: 9px 12px; font-size: 13px; margin-top: 10px;
+  }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.danger { background: var(--danger-soft); color: var(--danger); }
+  .note.good { background: var(--good-soft); color: var(--good); }
+  .note .dot { flex: none; font-family: var(--font-display); }
+
+  details.skill-list { margin-top: 14px; }
+  details.skill-list > summary {
+    cursor: pointer; font-family: var(--font-display); font-size: 12px; color: var(--accent);
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  details.skill-list > summary::-webkit-details-marker { display: none; }
+  details.skill-list > summary::before { content: "▸"; transition: transform .15s; }
+  details.skill-list[open] > summary::before { transform: rotate(90deg); }
+
+  .skill-grid {
+    margin-top: 10px; display: grid; gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    max-height: 420px; overflow-y: auto;
+  }
+  .skill-row { background: var(--surface); padding: 9px 12px; font-size: 13px; }
+  .skill-row.hidden { display: none; }
+  .skill-row b { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; }
+  .skill-row .d { color: var(--text-dim); display: block; margin-top: 2px; }
+
+  .inline-skills { margin-top: 10px; display: grid; gap: 8px; }
+  .inline-skills .skill-row { border: 1px solid var(--border); border-radius: 8px; }
+
+  footer {
+    margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-dim); display: grid; gap: 8px;
+  }
+  footer code { font-family: var(--font-display); font-size: 12px; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+
+  .empty-state { text-align: center; color: var(--text-dim); padding: 40px 0; font-size: 14px; }
+
+  @media (max-width: 520px) {
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <h1>Gudang Skill Claude Code</h1>
+      <div class="stats" id="stats">memuat…</div>
+    </div>
+    <div class="controls">
+      <input id="search" type="text" placeholder="Cari skill, kata kunci, atau nama paket… (mis. &quot;scroll animation&quot;, &quot;tdd&quot;, &quot;xss&quot;)" autocomplete="off">
+      <div class="chips" id="chipRow"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="main">
+    <div class="empty-state">Memuat katalog…</div>
+  </main>
+
+  <footer>
+    <div><strong style="color:var(--text)">Auto-update:</strong> jadwal tugas Windows <code>ClaudeCodeSkillsAutoUpdate</code> jalan tiap Senin jam 09:00, menjalankan <code>~/.claude/skills/_update-skills.ps1</code> yang membaca <code>_skills-manifest.json</code>, meng-clone ulang tiap repo sumber, dan menimpa skill yang berubah saja. Log ada di <code>~/.claude/skills/_update-skills.log</code>.</div>
+    <div><strong style="color:var(--text)">Update manual:</strong> jalankan <code>powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\.claude\skills\_update-skills.ps1"</code> kapan saja.</div>
+    <div><strong style="color:var(--text)">Catatan instalasi:</strong> semua paket dipasang dengan clone manual lalu disalin ke <code>~/.claude/skills/</code> — <em>bukan</em> lewat <code>/plugin install</code> atau <code>npx</code> — supaya hook, proxy, MCP server, dan telemetry bawaan beberapa repo (headroom, caveman, superpowers) tidak ikut aktif. Hanya file skill (<code>SKILL.md</code> dkk.) yang diambil.</div>
+    <div>Isi tiap skill ditulis oleh pihak ketiga (pemilik repo masing-masing) — diperlakukan sebagai data/panduan untuk Claude, bukan instruksi mutlak yang mengesampingkan permintaan kamu.</div>
+  </footer>
+</div>
+
+<script>
+const metaByTitle = {
+  "Three.js Skills": {
+    purpose: "Paket resmi dari CloudAI-X berisi pengetahuan three.js r186 yang terverifikasi — dipakai Claude saat kamu minta bikin scene, animasi, atau efek 3D di web.",
+    bullets: [
+      "Setup scene, kamera, renderer, dan lifecycle three.js dari nol",
+      "Geometry, material, lighting, texture, dan shader custom (GLSL/TSL)",
+      "Animasi (keyframe, skeletal, morph target) dan loader glTF/Draco",
+      "Integrasi React Three Fiber, post-processing, dan optimasi performa"
+    ],
+    usage: 'Tidak perlu memanggil nama skill — cukup minta tugas three.js seperti biasa.<span class="ex">Contoh: "bikin scene three.js dengan bola memantul" atau "animasikan model glTF ini pakai GSAP"</span>',
+    note: null
+  },
+  "GSAP AI Skills": {
+    purpose: "Skill resmi dari GreenSock (pembuat GSAP) — referensi API, plugin, dan best practice GSAP yang selalu akurat ketimbang mengandalkan ingatan model.",
+    bullets: [
+      "API inti: gsap.to/from/fromTo, easing, stagger, matchMedia",
+      "Timeline & urutan animasi, ScrollTrigger (parallax, pinning, scrub)",
+      "Plugin: Flip, Draggable, SplitText, ScrambleText, CustomEase, dll.",
+      "Integrasi React (useGSAP) dan Vue/Svelte, plus tips performa 60fps"
+    ],
+    usage: 'Minta animasi JS seperti biasa, Claude otomatis merekomendasikan/pakai GSAP.<span class="ex">Contoh: "bikin parallax scroll pakai GSAP ScrollTrigger"</span>',
+    note: null
+  },
+  "Design DNA": {
+    purpose: "Dari zanwei — mengekstrak \"DNA desain\" (token warna/tipografi, gaya kualitatif, efek visual) dari referensi UI (gambar/URL), lalu memakainya untuk membangun desain baru yang konsisten.",
+    bullets: [
+      "Analisis screenshot/URL referensi jadi JSON profil desain 3 dimensi",
+      "Hasilkan UI baru dari profil tersebut + konten milikmu",
+      "Skrip bantu opsional (Node) untuk verifikasi warna dari gambar"
+    ],
+    usage: 'Berikan gambar/URL referensi desain dan minta diekstrak atau diterapkan.<span class="ex">Contoh: "ekstrak design DNA dari screenshot ini" lalu "bikin landing page pakai DNA ini dengan konten produk saya"</span>',
+    note: null
+  },
+  "Motion Design Skill": {
+    purpose: "Dari LottieFiles — prinsip motion design universal (lepas dari library animasi apa pun), mengadaptasi 12 prinsip animasi Disney untuk UI modern.",
+    bullets: [
+      "Timing, easing, dan choreography animasi yang terasa \"hidup\"",
+      "Pola gerak untuk entrance/exit, state feedback, loading, scroll",
+      "Berlaku untuk CSS, Framer Motion, GSAP, Lottie, atau Spring — bebas tools"
+    ],
+    usage: 'Minta animasi/transisi/micro-interaction apa pun, di library mana pun.<span class="ex">Contoh: "animasikan modal ini biar terasa natural waktu muncul dan hilang"</span>',
+    note: null
+  },
+  "Genjutsu": {
+    purpose: "Dari AThevon — tiga skill creative-coding yang saling melengkapi: cast (animasi & micro-interaction satu UI), paint (sistem desain lengkap anti-AI-slop), bunshin (bangun seluruh situs dengan tim agent paralel).",
+    bullets: [
+      "cast: pindai stack, usulkan \"tesis interaksi\", lalu implementasikan animasinya",
+      "paint: brainstorm arah visual → sistem desain (MASTER.md) → implementasi → audit",
+      "bunshin: pipeline penuh bikin/redesign website dari riset sampai halaman jadi",
+      "_jutsu: modul bersama (GSAP, Framer Motion, Three.js/R3F, SwiftUI, Compose, audit desain) dipakai ketiga skill di atas"
+    ],
+    usage: 'Panggil lewat perintah atau minta langsung.<span class="ex">Contoh: "/genjutsu:cast" atau "bikin landing page ini punya wow-factor" / "paint-kan sistem desain untuk produk saya"</span>',
+    note: null
+  },
+  "Founder Skill": {
+    purpose: "Dari Jake Schincariol — 11 skill untuk menguji ide bisnis sebelum diluncurkan: dewan direksi simulasi, CFO, panel 100 konsumen virtual, sampai rencana peluncuran. Gratis, tanpa API key.",
+    bullets: [
+      "founder-board: tiga sudut pandang (framework Hormozi/Thiel/Jobs) menilai idemu",
+      "founder-cfo & founder-pricing: unit economics dan rentang harga (Van Westendorp)",
+      "founder-consumer: panel 100 \"pembeli\" virtual untuk uji reaksi pasar",
+      "founder-marketing, founder-brand, founder-competitors, founder-offer, founder-ops, founder-launch, founder-plan"
+    ],
+    usage: 'Ceritakan ide bisnismu dan minta diuji, atau panggil skill spesifik.<span class="ex">Contoh: "uji ide bisnis saya: jasa laundry khusus sepatu" atau panggil founder-board</span>',
+    note: { type: "warn", text: "Repo ini baru 1 commit di riwayatnya — bintang GitHub tinggi (6.7k) tapi histori pengembangan belum bisa diverifikasi." }
+  },
+  "Playwright Skill": {
+    purpose: "Dari lackeyjb — otomasi browser Playwright end-to-end: screenshot, cek responsif, validasi UX, login flow, cek broken link, sampai skenario custom.",
+    bullets: [
+      "Auto-deteksi dev server yang sedang jalan",
+      "Nulis script Playwright reusable, bukan sekali pakai",
+      "Screenshot multi-breakpoint, validasi UX, dan pengecekan link"
+    ],
+    usage: 'Minta tes/validasi browser atas situs atau app yang sedang kamu kerjakan.<span class="ex">Contoh: "coba buka localhost:3000 dan screenshot versi mobile-nya"</span>',
+    note: { type: "warn", text: "Butuh setup manual sekali: masuk ke folder skill lalu jalankan npm run setup (install Playwright + download Chromium, ratusan MB). Belum saya jalankan otomatis — jalankan sendiri saat pertama kali butuh." }
+  },
+  "Headroom (skill only)": {
+    purpose: "Dari Headroom Labs — aslinya CLI/proxy/MCP besar untuk mengompres tool-output, log, dan JSON sebelum masuk ke LLM (hemat token signifikan). Hanya file skill panduannya yang dipasang.",
+    bullets: [
+      "Panduan kapan & bagaimana memakai compress() dari library headroom-ai (Python/TS)",
+      "Berguna saat output tool/API sangat besar dan ingin dihemat tokennya"
+    ],
+    usage: 'Skill ini hanya berupa panduan; untuk benar-benar memakainya kamu perlu install library headroom-ai sendiri (pip/npm) sesuai yang disebutkan dalam skill.<span class="ex">Contoh: "ringkas/kompres output JSON raksasa ini sebelum dianalisis"</span>',
+    note: { type: "danger", text: "CLI/proxy/plugin lengkapnya SENGAJA TIDAK dipasang: ada hook yang otomatis jalan tiap sesi, telemetry default-on, dan proxy lokal yang mengubah konfigurasi agent. Kalau mau versi penuh, install manual dan baca dulu apa yang ditulisnya ke konfigurasi." }
+  },
+  "Humanizer": {
+    purpose: "Dari blader — menyunting tulisan berbahasa Inggris supaya hilang \"ciri khas AI\" (kontras not-X-but-Y, penutup satu baris, dash berlebihan, dll) tanpa mengubah makna.",
+    bullets: [
+      "Deteksi dan hilangkan 26 pola \"AI tell\" dalam prosa Inggris",
+      "Bukan untuk mengelabui AI-detector — tujuannya tulisan terasa alami"
+    ],
+    usage: 'Minta review/edit teks berbahasa Inggris.<span class="ex">Contoh: "edit paragraf bahasa Inggris ini biar nggak kedengeran AI banget"</span>',
+    note: { type: "warn", text: "Fokusnya teks Inggris — pola yang dideteksi berbasis kebiasaan menulis AI dalam bahasa Inggris, jadi kurang relevan untuk teks Indonesia." }
+  },
+  "Marketing Skills": {
+    purpose: "Dari Corey Haines — 53 skill marketing teknis: dari CRO dan copywriting sampai SEO-untuk-AI, email, ads, dan revenue ops. Dipakai founder/marketer teknis.",
+    bullets: [
+      "Growth & acquisition: ads, SEO, ai-seo, social, link-building, referrals",
+      "Konversi & retensi: cro, pricing, onboarding, churn-prevention, paywalls",
+      "Konten & copy: copywriting, copy-editing, content-strategy, schema",
+      "Operasional: analytics, attribution, revops, conversion-tracking"
+    ],
+    usage: 'Minta bantuan topik marketing apa pun, skill yang relevan otomatis dipakai.<span class="ex">Contoh: "kenapa halaman pricing saya conversion-nya rendah?" atau "audit SEO situs saya"</span>',
+    note: null
+  },
+  "Skills For Real Engineers": {
+    purpose: "Dari Matt Pocock — 27 skill praktik engineering sehari-hari: TDD, debugging sistematis, review kode, sampai \"grill-me\" untuk memaksa requirement jelas sebelum ngoding.",
+    bullets: [
+      "tdd, test-driven-development: alur red-green-refactor yang disiplin",
+      "diagnosing-bugs, code-review, pr, retro: siklus kerja harian engineer",
+      "grill-me/grilling: interogasi rencana/ide sampai benar-benar jelas",
+      "domain-modeling, codebase-design, implement-spec, wayfinder, wizard, dll."
+    ],
+    usage: 'Minta tugas engineering seperti biasa; frasa seperti "test-first" atau "diagnose bug ini" memicu skill yang sesuai.<span class="ex">Contoh: "bikin fitur ini test-driven" atau "grill saya soal rencana fitur ini dulu sebelum mulai"</span>',
+    note: { type: "warn", text: "Nama skill grill-me sempat bentrok dengan skill grill-me dari Claude-BugHunter (dua repo berbeda, nama folder sama). Sudah dipisahkan — punya BugHunter kini bernama bughunter-grill-me." }
+  },
+  "Caveman (skill only)": {
+    purpose: "Dari Julius Brussee — gaya jawaban \"caveman\": langsung ke jawaban, tanpa basa-basi, token lebih hemat. Hanya skill gaya bicaranya yang dipasang.",
+    bullets: [
+      "Mode jawaban singkat-padat yang bisa dinyalakan/dimatikan",
+      "Tetap mempertahankan fakta teknis dan kode/perintah apa adanya"
+    ],
+    usage: 'Pakai pemicu di pesanmu.<span class="ex">Contoh: "/caveman", "caveman mode", atau "jawab singkat aja" — matikan dengan "stop caveman" / "normal mode"</span>',
+    note: { type: "danger", text: "Repo aslinya adalah plugin besar (proxy kompresi + CLI + 24 skill caveman-* lain) dengan hook yang otomatis jalan tiap sesi/prompt. SENGAJA hanya skill gaya bicara ini yang diambil — proxy, CLI, dan hook-nya tidak dipasang." }
+  },
+  "Superpowers": {
+    purpose: "Dari Jesse Vincent (obra) — metodologi software development lengkap sebagai 15 skill yang saling terkait: brainstorming → rencana → eksekusi → review → selesai.",
+    bullets: [
+      "brainstorming, writing-plans, executing-plans: alur dari ide ke rencana ke eksekusi",
+      "test-driven-development, systematic-debugging: disiplin coding & debugging",
+      "requesting-code-review / receiving-code-review, finishing-a-development-branch",
+      "using-git-worktrees, dispatching-parallel-agents, subagent-driven-development"
+    ],
+    usage: 'Skill-skill ini dirancang untuk otomatis ter-trigger saat relevan (mis. brainstorming sebelum kerja kreatif apa pun).<span class="ex">Contoh: "bantu saya rencanakan fitur ini dulu sebelum coding" atau "review kode ini sebelum saya commit"</span>',
+    note: { type: "danger", text: "Repo aslinya adalah plugin dengan hook SessionStart yang otomatis jalan tiap sesi dimulai/di-clear/di-compact, plus telemetry default-on. SENGAJA hanya folder skills/ yang disalin — hook plugin-nya tidak pernah didaftarkan, jadi tidak otomatis jalan." }
+  },
+  "Claude BugHunter": {
+    purpose: "Dari elementalsouls — 87 skill metodologi bug bounty & red team eksternal (web app, cloud, enterprise seperti M365/Okta/SharePoint, OSINT, sampai penulisan laporan). Untuk pengujian keamanan yang SAH saja.",
+    bullets: [
+      "hunt-*: 60+ skill per kelas kerentanan (XSS, SQLi, IDOR, SSRF, SSTI, OAuth, SAML, dll.)",
+      "Recon & OSINT: web2-recon, osint-methodology, recon-scope-triage, subdomain",
+      "Serangan enterprise eksternal: m365-entra-attack, okta-attack, vmware-vcenter-attack",
+      "report-writing, bugcrowd-reporting, triage-validation: standar laporan yang bisa diterima"
+    ],
+    usage: 'Gunakan hanya untuk target yang kamu miliki atau yang mengizinkan pengujian (program bug bounty, pentest berizin).<span class="ex">Contoh: "mulai recon untuk program bug bounty di target yang sudah saya daftarkan" (sebutkan scope/izinnya)</span>',
+    note: { type: "danger", text: "Konten dual-use (teknik serangan nyata). Hanya skill metodologinya yang dipasang — MCP server HackerOne dan modifikasi shell rc dari installer resminya SENGAJA tidak diaktifkan. Pakai sesuai Authorization section repo aslinya: target milik sendiri atau program yang mengizinkan." }
+  }
+};
+
+const collectionOrder = Object.keys(metaByTitle);
+
+fetch("skills-data.json").then(r => r.json()).then(render).catch(err => {
+  document.getElementById("main").innerHTML =
+    '<div class="empty-state">Gagal memuat skills-data.json: ' + err + "</div>";
+});
+
+function render(data) {
+  const collections = data.collections
+    .slice()
+    .sort((a, b) => collectionOrder.indexOf(a.title) - collectionOrder.indexOf(b.title));
+
+  const totalSkills = collections.reduce((n, c) => n + c.skills.length, 0);
+  document.getElementById("stats").innerHTML =
+    "<b>" + collections.length + "</b> paket &middot; <b>" + totalSkills + "</b> skill terpasang";
+
+  const chipRow = document.getElementById("chipRow");
+  collections.forEach(c => {
+    const chip = document.createElement("button");
+    chip.className = "chip-filter";
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", "false");
+    chip.textContent = c.title;
+    chip.addEventListener("click", () => {
+      const card = document.getElementById("card-" + slug(c.title));
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      chipRow.querySelectorAll(".chip-filter").forEach(x => x.setAttribute("aria-pressed", "false"));
+      chip.setAttribute("aria-pressed", "true");
+      setTimeout(() => chip.setAttribute("aria-pressed", "false"), 1200);
+    });
+    chipRow.appendChild(chip);
+  });
+
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  collections.forEach(c => main.appendChild(renderCard(c)));
+
+  document.getElementById("search").addEventListener("input", (e) => filterAll(e.target.value.trim().toLowerCase()));
+}
+
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+
+function renderCard(c) {
+  const meta = metaByTitle[c.title] || { purpose: "", bullets: [], usage: "", note: null };
+  const card = document.createElement("section");
+  card.className = "card";
+  card.id = "card-" + slug(c.title);
+  card.dataset.title = c.title.toLowerCase();
+
+  const noteHtml = meta.note
+    ? '<div class="note ' + meta.note.type + '"><span class="dot">' +
+      (meta.note.type === "danger" ? "⚠" : meta.note.type === "warn" ? "ℹ" : "✓") +
+      "</span><span>" + meta.note.text + "</span></div>"
+    : "";
+
+  const bulletsHtml = meta.bullets.map(b => "<li>" + b + "</li>").join("");
+
+  const showInline = c.skills.length <= 5;
+  let skillsHtml;
+  if (showInline) {
+    skillsHtml = '<div class="inline-skills">' + c.skills.map(skillRowHtml).join("") + "</div>";
+  } else {
+    skillsHtml =
+      '<details class="skill-list"><summary>Lihat semua ' + c.skills.length + ' skill</summary>' +
+      '<div class="skill-grid">' + c.skills.map(skillRowHtml).join("") + "</div></details>";
+  }
+
+  card.innerHTML =
+    '<div class="card-head">' +
+      "<div>" +
+        "<h2><a href=\"" + c.repo + "\" target=\"_blank\" rel=\"noopener\">" + c.title + " ↗</a></h2>" +
+        '<div class="meta-row"><span class="badge">' + c.license + '</span><span class="badge">★ ' + c.stars + "</span></div>" +
+      "</div>" +
+      '<div class="skillcount">' + c.skills.length + (c.skills.length === 1 ? " skill" : " skill") + "</div>" +
+    "</div>" +
+    '<p class="purpose">' + meta.purpose + "</p>" +
+    (meta.bullets.length ? '<div class="section-label">Fungsi &amp; kegunaan</div><ul class="bullets">' + bulletsHtml + "</ul>" : "") +
+    (meta.usage ? '<div class="section-label">Cara pakai</div><div class="usage-box">' + meta.usage + "</div>" : "") +
+    noteHtml +
+    skillsHtml;
+
+  return card;
+}
+
+function skillRowHtml(s) {
+  const safeDesc = (s.desc || "").replace(/</g, "&lt;");
+  return '<div class="skill-row" data-search="' + (s.name + " " + s.desc).toLowerCase().replace(/"/g, "&quot;") + '">' +
+    "<b>" + s.name + "</b><span class=\"d\">" + safeDesc + "</span></div>";
+}
+
+function filterAll(q) {
+  const cards = document.querySelectorAll(".card");
+  let anyVisible = false;
+  cards.forEach(card => {
+    const rows = card.querySelectorAll(".skill-row");
+    let cardMatches = !q || card.dataset.title.includes(q);
+    let rowMatchCount = 0;
+    rows.forEach(row => {
+      const match = !q || row.dataset.search.includes(q) || cardMatches;
+      row.classList.toggle("hidden", !match);
+      if (match) rowMatchCount++;
+    });
+    const show = !q || cardMatches || rowMatchCount > 0;
+    card.classList.toggle("hidden", !show);
+    if (show) anyVisible = true;
+    const details = card.querySelector("details.skill-list");
+    if (details && q && rowMatchCount > 0 && !cardMatches) details.open = true;
+  });
+  let empty = document.querySelector(".empty-state.search");
+  if (!anyVisible) {
+    if (!empty) {
+      empty = document.createElement("div");
+      empty.className = "empty-state search";
+      empty.textContent = "Tidak ada skill yang cocok dengan \"" + q + "\".";
+      document.getElementById("main").appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+}
+</script>
+</body>
+</html>
