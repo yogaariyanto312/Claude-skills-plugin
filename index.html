@@ -370,7 +370,7 @@ const collectionOrder = Object.keys(metaByTitle);
 let allCollections = [];
 let activeTitle = null;
 
-fetch("skills-data.json").then(r => r.json()).then(render).catch(err => {
+fetch("skills-data.json", { cache: "no-store" }).then(r => r.json()).then(render).catch(err => {
   document.getElementById("detail").innerHTML =
     '<div class="detail-inner"><div class="empty-detail">Gagal memuat skills-data.json: ' + err + "</div></div>";
 });
