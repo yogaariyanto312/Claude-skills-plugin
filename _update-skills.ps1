@@ -51,7 +51,11 @@ $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
 foreach ($src in $manifest.sources) {
     $repoDir = Join-Path $tmp $src.name
     try {
-        git clone --depth 1 -q $src.repo $repoDir 2>$null
+        if ($src.branch) {
+            git clone --depth 1 -q -b $src.branch $src.repo $repoDir 2>$null
+        } else {
+            git clone --depth 1 -q $src.repo $repoDir 2>$null
+        }
         if (-not (Test-Path $repoDir)) { throw "clone failed" }
 
         switch ($src.mode) {

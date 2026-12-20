@@ -4,78 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gudang Skill Claude Code</title>
-<meta name="claude:search" content="Katalog 14 paket skill dan plugin Claude Code yang terinstal (Three.js, GSAP, GSAP, genjutsu, founder-skill, marketingskills, superpowers, Claude-BugHunter, dll), dengan link GitHub, fungsi, cara pakai dan status auto-update. Terasa seperti panel arsenal developer / rak katalog alat, bisa dicari dan difilter per koleksi.">
+<meta name="claude:search" content="Katalog 15 paket skill dan plugin Claude Code yang terinstal (Three.js, GSAP, Graphify, genjutsu, founder-skill, marketingskills, superpowers, Claude-BugHunter, dll), dengan link GitHub, fungsi, cara pakai dan status auto-update. Tampilan panel registry dua kolom: daftar paket di kiri, detail di kanan, bisa dicari.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Layout idea: a dark developer-arsenal panel. Sticky header with search/filter chips,
-     below it a scanned grid of collection cards (summary first), each with an expandable
-     full skill list. Tools-and-dashboards treatment: scanned, not read top-to-bottom. */
+  /* Layout idea: a registry/docs-site shell — fixed left rail listing every
+     package (searchable, counted), a master-detail pane on the right shows
+     the selected package. Collapses to a horizontal strip + stacked detail
+     on narrow screens. Tools-and-dashboards treatment: scanned, not read
+     top to bottom. */
   :root {
-    --bg: #f3f1ec;
+    --bg: #f4f5f7;
+    --rail: #ffffff;
     --surface: #ffffff;
-    --surface-2: #ece8df;
-    --border: #d9d3c6;
-    --text: #231f1a;
-    --text-dim: #6b6358;
-    --accent: #b5742a;
+    --surface-2: #eceef2;
+    --border: #dde1e8;
+    --text: #141821;
+    --text-dim: #5c6472;
+    --accent: #0d7c86;
     --accent-ink: #ffffff;
-    --accent-soft: #f1e2cc;
-    --good: #3f7a4f;
-    --good-soft: #e3efe4;
-    --warn: #a3700c;
-    --warn-soft: #f6ecd8;
-    --danger: #a3362a;
-    --danger-soft: #f6e2de;
-    --chip-bg: #ece8df;
-    --font-display: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-    --font-body: "Figtree", system-ui, sans-serif;
+    --accent-soft: #dff0f1;
+    --good: #1f7a4d;
+    --good-soft: #e1f3e8;
+    --warn: #9a6400;
+    --warn-soft: #fbf0db;
+    --danger: #ad2a22;
+    --danger-soft: #fbe6e3;
+    --chip-bg: #eceef2;
+    --font-display: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --font-body: "Manrope", system-ui, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #17140f;
-      --surface: #211d17;
-      --surface-2: #28231b;
-      --border: #3a3326;
-      --text: #f1ece0;
-      --text-dim: #a89a80;
-      --accent: #e3a455;
-      --accent-ink: #1b1409;
-      --accent-soft: #3a2c16;
-      --good: #7fcf92;
-      --good-soft: #1e3122;
+      --bg: #0a0d13;
+      --rail: #10141c;
+      --surface: #10141c;
+      --surface-2: #171c27;
+      --border: #242c3b;
+      --text: #e9ecf3;
+      --text-dim: #8b93a6;
+      --accent: #4fd1d9;
+      --accent-ink: #06181a;
+      --accent-soft: #102c2e;
+      --good: #6fd19a;
+      --good-soft: #112a1d;
       --warn: #e3b35b;
-      --warn-soft: #3a2e14;
-      --danger: #e78579;
-      --danger-soft: #3a2017;
-      --chip-bg: #28231b;
+      --warn-soft: #2c2410;
+      --danger: #ef8c82;
+      --danger-soft: #2c1512;
+      --chip-bg: #171c27;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #17140f;
-    --surface: #211d17;
-    --surface-2: #28231b;
-    --border: #3a3326;
-    --text: #f1ece0;
-    --text-dim: #a89a80;
-    --accent: #e3a455;
-    --accent-ink: #1b1409;
-    --accent-soft: #3a2c16;
-    --good: #7fcf92;
-    --good-soft: #1e3122;
+    --bg: #0a0d13;
+    --rail: #10141c;
+    --surface: #10141c;
+    --surface-2: #171c27;
+    --border: #242c3b;
+    --text: #e9ecf3;
+    --text-dim: #8b93a6;
+    --accent: #4fd1d9;
+    --accent-ink: #06181a;
+    --accent-soft: #102c2e;
+    --good: #6fd19a;
+    --good-soft: #112a1d;
     --warn: #e3b35b;
-    --warn-soft: #3a2e14;
-    --danger: #e78579;
-    --danger-soft: #3a2017;
-    --chip-bg: #28231b;
+    --warn-soft: #2c2410;
+    --danger: #ef8c82;
+    --danger-soft: #2c1512;
+    --chip-bg: #171c27;
     color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; height: 100%; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -83,140 +88,122 @@
     line-height: 1.5;
   }
   a { color: var(--accent); }
+  code { font-family: var(--font-display); }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px; }
-
-  header.top {
-    position: sticky; top: 0; z-index: 5;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 0 14px;
+  .shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: 100vh;
   }
-  .top-inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
-  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(20px, 2.6vw, 26px);
-    margin: 0; letter-spacing: -0.01em; text-wrap: balance;
-  }
-  .stats { font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-  .stats b { color: var(--text); }
 
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  /* ---- Rail (left) ---- */
+  .rail {
+    background: var(--rail);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .rail-head { padding: 18px 16px 12px; border-bottom: 1px solid var(--border); }
+  .rail-head h1 {
+    font-family: var(--font-display); font-size: 15px; margin: 0 0 2px;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .rail-head .stats { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .rail-head .stats b { color: var(--text); }
   #search {
-    flex: 1 1 220px; min-width: 180px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-    color: var(--text); font-family: var(--font-body); font-size: 14px;
-    padding: 9px 12px;
+    margin-top: 10px; width: 100%;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px;
+    color: var(--text); font-family: var(--font-body); font-size: 13.5px;
+    padding: 8px 10px;
   }
   #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .chip-filter {
-    font-family: var(--font-display); font-size: 11px; cursor: pointer; user-select: none;
-    padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
-    background: var(--chip-bg); color: var(--text-dim);
-  }
-  .chip-filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .chip-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  main { padding-top: 22px; display: grid; gap: 18px; }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 20px 22px 18px;
+  .rail-list { flex: 1; overflow-y: auto; padding: 8px; }
+  .rail-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    color: var(--text); font-family: var(--font-body); font-size: 13.5px;
+    padding: 9px 10px; border-radius: 8px; margin-bottom: 1px;
   }
-  .card.hidden { display: none; }
-  .card-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
-  .card h2 { font-family: var(--font-display); font-size: 18px; margin: 0 0 2px; letter-spacing: -0.01em; }
-  .card h2 a { color: var(--text); text-decoration: none; }
-  .card h2 a:hover { color: var(--accent); }
-  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; font-family: var(--font-display); color: var(--text-dim); margin-top: 4px; }
+  .rail-item:hover { background: var(--surface-2); }
+  .rail-item[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .rail-item .n { font-family: var(--font-display); font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .rail-item[aria-current="true"] .n { color: var(--accent); }
+  .rail-item.hidden { display: none; }
+  .rail-empty { padding: 14px 10px; font-size: 13px; color: var(--text-dim); }
+
+  .rail-foot { padding: 12px 16px 16px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-dim); }
+  .rail-foot code { font-size: 10.5px; background: var(--chip-bg); padding: 1px 4px; border-radius: 4px; }
+
+  /* ---- Detail (right) ---- */
+  .detail { overflow-y: auto; min-height: 0; }
+  .detail-inner { max-width: 760px; margin: 0 auto; padding: 32px 28px 60px; }
+
+  .pkg-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+  .pkg-head h2 { font-family: var(--font-display); font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .pkg-head h2 a { color: var(--text); text-decoration: none; }
+  .pkg-head h2 a:hover { color: var(--accent); }
+  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; font-family: var(--font-display); color: var(--text-dim); }
   .badge { padding: 2px 8px; border-radius: 6px; background: var(--chip-bg); border: 1px solid var(--border); }
-  .skillcount { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .skillcount { font-size: 12.5px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
 
-  .purpose { margin: 12px 0 10px; color: var(--text); font-size: 14.5px; max-width: 68ch; }
+  .purpose { margin: 16px 0 14px; color: var(--text); font-size: 15px; max-width: 62ch; }
 
-  .section-label { font-family: var(--font-display); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 14px 0 6px; }
+  .section-label { font-family: var(--font-display); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 18px 0 8px; }
   ul.bullets { margin: 0; padding-left: 18px; font-size: 14px; }
-  ul.bullets li { margin: 3px 0; }
+  ul.bullets li { margin: 4px 0; }
 
   .usage-box {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 14px; font-size: 13.5px; margin-top: 4px;
+    padding: 12px 15px; font-size: 13.5px;
   }
-  .usage-box code { font-family: var(--font-display); font-size: 12.5px; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
+  .usage-box code { font-size: 12.5px; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
   .usage-box .ex { display: block; margin-top: 6px; font-style: italic; color: var(--text-dim); }
 
   .note {
     display: flex; gap: 8px; align-items: flex-start;
-    border-radius: 10px; padding: 9px 12px; font-size: 13px; margin-top: 10px;
+    border-radius: 10px; padding: 10px 13px; font-size: 13px; margin-top: 16px;
   }
   .note.warn { background: var(--warn-soft); color: var(--warn); }
   .note.danger { background: var(--danger-soft); color: var(--danger); }
   .note.good { background: var(--good-soft); color: var(--good); }
   .note .dot { flex: none; font-family: var(--font-display); }
 
-  details.skill-list { margin-top: 14px; }
-  details.skill-list > summary {
-    cursor: pointer; font-family: var(--font-display); font-size: 12px; color: var(--accent);
-    list-style: none; display: inline-flex; align-items: center; gap: 6px;
-  }
-  details.skill-list > summary::-webkit-details-marker { display: none; }
-  details.skill-list > summary::before { content: "▸"; transition: transform .15s; }
-  details.skill-list[open] > summary::before { transform: rotate(90deg); }
-
-  .skill-grid {
-    margin-top: 10px; display: grid; gap: 1px; background: var(--border);
-    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-    max-height: 420px; overflow-y: auto;
-  }
-  .skill-row { background: var(--surface); padding: 9px 12px; font-size: 13px; }
+  .skill-table { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .skill-row { padding: 10px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+  .skill-row:first-child { border-top: none; }
   .skill-row.hidden { display: none; }
   .skill-row b { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; }
   .skill-row .d { color: var(--text-dim); display: block; margin-top: 2px; }
 
-  .inline-skills { margin-top: 10px; display: grid; gap: 8px; }
-  .inline-skills .skill-row { border: 1px solid var(--border); border-radius: 8px; }
+  .empty-detail { color: var(--text-dim); font-size: 14px; padding: 40px 0; }
 
-  footer {
-    margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
-    font-size: 13px; color: var(--text-dim); display: grid; gap: 8px;
-  }
-  footer code { font-family: var(--font-display); font-size: 12px; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; color: var(--text); }
-
-  .empty-state { text-align: center; color: var(--text-dim); padding: 40px 0; font-size: 14px; }
-
-  @media (max-width: 520px) {
-    .card { padding: 16px; }
+  @media (max-width: 760px) {
+    .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; min-height: 100vh; }
+    .rail { border-right: none; border-bottom: 1px solid var(--border); }
+    .rail-list { display: flex; flex-direction: row; overflow-x: auto; overflow-y: visible; gap: 4px; padding: 10px; }
+    .rail-item { width: auto; white-space: nowrap; flex: none; }
+    .rail-foot { display: none; }
+    .detail-inner { padding: 22px 16px 48px; }
   }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-inner">
-    <div class="title-row">
+<div class="shell">
+  <nav class="rail">
+    <div class="rail-head">
       <h1>Gudang Skill Claude Code</h1>
       <div class="stats" id="stats">memuat…</div>
+      <input id="search" type="text" placeholder="Cari paket atau skill…" autocomplete="off">
     </div>
-    <div class="controls">
-      <input id="search" type="text" placeholder="Cari skill, kata kunci, atau nama paket… (mis. &quot;scroll animation&quot;, &quot;tdd&quot;, &quot;xss&quot;)" autocomplete="off">
-      <div class="chips" id="chipRow"></div>
+    <div class="rail-list" id="railList"></div>
+    <div class="rail-foot">
+      <div><b style="color:var(--text)">Auto-update:</b> tugas terjadwal Windows tiap Senin 09:00 lewat <code>_update-skills.ps1</code>.</div>
     </div>
-  </div>
-</header>
-
-<div class="wrap">
-  <main id="main">
-    <div class="empty-state">Memuat katalog…</div>
+  </nav>
+  <main class="detail" id="detail">
+    <div class="detail-inner"><div class="empty-detail">Memuat katalog…</div></div>
   </main>
-
-  <footer>
-    <div><strong style="color:var(--text)">Auto-update:</strong> jadwal tugas Windows <code>ClaudeCodeSkillsAutoUpdate</code> jalan tiap Senin jam 09:00, menjalankan <code>~/.claude/skills/_update-skills.ps1</code> yang membaca <code>_skills-manifest.json</code>, meng-clone ulang tiap repo sumber, dan menimpa skill yang berubah saja. Log ada di <code>~/.claude/skills/_update-skills.log</code>.</div>
-    <div><strong style="color:var(--text)">Update manual:</strong> jalankan <code>powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\.claude\skills\_update-skills.ps1"</code> kapan saja.</div>
-    <div><strong style="color:var(--text)">Catatan instalasi:</strong> semua paket dipasang dengan clone manual lalu disalin ke <code>~/.claude/skills/</code> — <em>bukan</em> lewat <code>/plugin install</code> atau <code>npx</code> — supaya hook, proxy, MCP server, dan telemetry bawaan beberapa repo (headroom, caveman, superpowers) tidak ikut aktif. Hanya file skill (<code>SKILL.md</code> dkk.) yang diambil.</div>
-    <div>Isi tiap skill ditulis oleh pihak ketiga (pemilik repo masing-masing) — diperlakukan sebagai data/panduan untuk Claude, bukan instruksi mutlak yang mengesampingkan permintaan kamu.</div>
-  </footer>
 </div>
 
 <script>
@@ -293,7 +280,7 @@ const metaByTitle = {
       "Screenshot multi-breakpoint, validasi UX, dan pengecekan link"
     ],
     usage: 'Minta tes/validasi browser atas situs atau app yang sedang kamu kerjakan.<span class="ex">Contoh: "coba buka localhost:3000 dan screenshot versi mobile-nya"</span>',
-    note: { type: "warn", text: "Butuh setup manual sekali: masuk ke folder skill lalu jalankan npm run setup (install Playwright + download Chromium, ratusan MB). Belum saya jalankan otomatis — jalankan sendiri saat pertama kali butuh." }
+    note: { type: "warn", text: "Butuh setup manual sekali: masuk ke folder skill lalu jalankan npm run setup (install Playwright + download Chromium, ratusan MB). Sudah dijalankan sekali di mesin ini." }
   },
   "Headroom (skill only)": {
     purpose: "Dari Headroom Labs — aslinya CLI/proxy/MCP besar untuk mengompres tool-output, log, dan JSON sebelum masuk ke LLM (hemat token signifikan). Hanya file skill panduannya yang dipasang.",
@@ -365,57 +352,72 @@ const metaByTitle = {
     ],
     usage: 'Gunakan hanya untuk target yang kamu miliki atau yang mengizinkan pengujian (program bug bounty, pentest berizin).<span class="ex">Contoh: "mulai recon untuk program bug bounty di target yang sudah saya daftarkan" (sebutkan scope/izinnya)</span>',
     note: { type: "danger", text: "Konten dual-use (teknik serangan nyata). Hanya skill metodologinya yang dipasang — MCP server HackerOne dan modifikasi shell rc dari installer resminya SENGAJA tidak diaktifkan. Pakai sesuai Authorization section repo aslinya: target milik sendiri atau program yang mengizinkan." }
+  },
+  "Graphify (skill only)": {
+    purpose: "Dari Graphify Labs — mengubah folder kode, dokumen, PDF, gambar, dan video jadi knowledge graph: kode diparsing lokal (tree-sitter, tanpa LLM/network), dokumen & media lewat analisis semantik. Hanya file skill yang dipasang.",
+    bullets: [
+      "/graphify: pipeline penuh pada folder saat ini atau path/repo tertentu",
+      "Output: graph.html interaktif, GRAPH_REPORT.md, graph.json siap GraphRAG",
+      "query, path, explain: tanya relasi antar file/fungsi lewat graph yang sudah ada",
+      "Deteksi komunitas & \"god node\" untuk pemetaan arsitektur codebase besar"
+    ],
+    usage: 'Minta pemetaan/analisis struktur codebase, atau panggil langsung.<span class="ex">Contoh: "/graphify" pada folder project, atau "graphify-kan repo ini dan jelaskan arsitekturnya"</span>',
+    note: { type: "danger", text: "Repo aslinya plugin dengan hook PreToolUse/SessionStart (jalan tiap Bash/Grep/Read/Glob lewat uvx) dan MCP server bawaan yang auto-aktif. SENGAJA hanya SKILL.md + references yang dipasang — hook dan MCP server tidak diaktifkan. Skill ini sendiri bisa memasang/upgrade paket Python graphifyy saat dipakai dan bisa clone repo dari URL yang kamu berikan." }
   }
 };
 
 const collectionOrder = Object.keys(metaByTitle);
+let allCollections = [];
+let activeTitle = null;
 
 fetch("skills-data.json").then(r => r.json()).then(render).catch(err => {
-  document.getElementById("main").innerHTML =
-    '<div class="empty-state">Gagal memuat skills-data.json: ' + err + "</div>";
+  document.getElementById("detail").innerHTML =
+    '<div class="detail-inner"><div class="empty-detail">Gagal memuat skills-data.json: ' + err + "</div></div>";
 });
 
 function render(data) {
-  const collections = data.collections
+  allCollections = data.collections
     .slice()
     .sort((a, b) => collectionOrder.indexOf(a.title) - collectionOrder.indexOf(b.title));
 
-  const totalSkills = collections.reduce((n, c) => n + c.skills.length, 0);
+  const totalSkills = allCollections.reduce((n, c) => n + c.skills.length, 0);
   document.getElementById("stats").innerHTML =
-    "<b>" + collections.length + "</b> paket &middot; <b>" + totalSkills + "</b> skill terpasang";
+    "<b>" + allCollections.length + "</b> paket &middot; <b>" + totalSkills + "</b> skill terpasang";
 
-  const chipRow = document.getElementById("chipRow");
-  collections.forEach(c => {
-    const chip = document.createElement("button");
-    chip.className = "chip-filter";
-    chip.type = "button";
-    chip.setAttribute("aria-pressed", "false");
-    chip.textContent = c.title;
-    chip.addEventListener("click", () => {
-      const card = document.getElementById("card-" + slug(c.title));
-      card.scrollIntoView({ behavior: "smooth", block: "start" });
-      chipRow.querySelectorAll(".chip-filter").forEach(x => x.setAttribute("aria-pressed", "false"));
-      chip.setAttribute("aria-pressed", "true");
-      setTimeout(() => chip.setAttribute("aria-pressed", "false"), 1200);
-    });
-    chipRow.appendChild(chip);
+  const railList = document.getElementById("railList");
+  allCollections.forEach(c => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "rail-item";
+    item.id = "rail-" + slug(c.title);
+    item.dataset.title = c.title.toLowerCase();
+    item.innerHTML = "<span>" + c.title + "</span><span class=\"n\">" + c.skills.length + "</span>";
+    item.addEventListener("click", () => select(c.title));
+    railList.appendChild(item);
   });
 
-  const main = document.getElementById("main");
-  main.innerHTML = "";
-  collections.forEach(c => main.appendChild(renderCard(c)));
-
+  select(allCollections[0].title);
   document.getElementById("search").addEventListener("input", (e) => filterAll(e.target.value.trim().toLowerCase()));
 }
 
 function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
 
-function renderCard(c) {
+function select(title) {
+  activeTitle = title;
+  document.querySelectorAll(".rail-item").forEach(el => {
+    el.setAttribute("aria-current", el.id === "rail-" + slug(title) ? "true" : "false");
+  });
+  const c = allCollections.find(x => x.title === title);
+  const detail = document.getElementById("detail");
+  detail.innerHTML = "";
+  detail.appendChild(renderDetail(c));
+  detail.scrollTop = 0;
+}
+
+function renderDetail(c) {
   const meta = metaByTitle[c.title] || { purpose: "", bullets: [], usage: "", note: null };
-  const card = document.createElement("section");
-  card.className = "card";
-  card.id = "card-" + slug(c.title);
-  card.dataset.title = c.title.toLowerCase();
+  const wrap = document.createElement("div");
+  wrap.className = "detail-inner";
 
   const noteHtml = meta.note
     ? '<div class="note ' + meta.note.type + '"><span class="dot">' +
@@ -424,32 +426,24 @@ function renderCard(c) {
     : "";
 
   const bulletsHtml = meta.bullets.map(b => "<li>" + b + "</li>").join("");
+  const skillsHtml = '<div class="skill-table">' + c.skills.map(skillRowHtml).join("") + "</div>";
 
-  const showInline = c.skills.length <= 5;
-  let skillsHtml;
-  if (showInline) {
-    skillsHtml = '<div class="inline-skills">' + c.skills.map(skillRowHtml).join("") + "</div>";
-  } else {
-    skillsHtml =
-      '<details class="skill-list"><summary>Lihat semua ' + c.skills.length + ' skill</summary>' +
-      '<div class="skill-grid">' + c.skills.map(skillRowHtml).join("") + "</div></details>";
-  }
-
-  card.innerHTML =
-    '<div class="card-head">' +
+  wrap.innerHTML =
+    '<div class="pkg-head">' +
       "<div>" +
         "<h2><a href=\"" + c.repo + "\" target=\"_blank\" rel=\"noopener\">" + c.title + " ↗</a></h2>" +
         '<div class="meta-row"><span class="badge">' + c.license + '</span><span class="badge">★ ' + c.stars + "</span></div>" +
       "</div>" +
-      '<div class="skillcount">' + c.skills.length + (c.skills.length === 1 ? " skill" : " skill") + "</div>" +
+      '<div class="skillcount">' + c.skills.length + " skill</div>" +
     "</div>" +
     '<p class="purpose">' + meta.purpose + "</p>" +
     (meta.bullets.length ? '<div class="section-label">Fungsi &amp; kegunaan</div><ul class="bullets">' + bulletsHtml + "</ul>" : "") +
     (meta.usage ? '<div class="section-label">Cara pakai</div><div class="usage-box">' + meta.usage + "</div>" : "") +
     noteHtml +
+    '<div class="section-label">Daftar skill (' + c.skills.length + ')</div>' +
     skillsHtml;
 
-  return card;
+  return wrap;
 }
 
 function skillRowHtml(s) {
@@ -459,33 +453,43 @@ function skillRowHtml(s) {
 }
 
 function filterAll(q) {
-  const cards = document.querySelectorAll(".card");
+  const items = document.querySelectorAll(".rail-item");
+  let firstMatch = null;
   let anyVisible = false;
-  cards.forEach(card => {
-    const rows = card.querySelectorAll(".skill-row");
-    let cardMatches = !q || card.dataset.title.includes(q);
-    let rowMatchCount = 0;
-    rows.forEach(row => {
-      const match = !q || row.dataset.search.includes(q) || cardMatches;
-      row.classList.toggle("hidden", !match);
-      if (match) rowMatchCount++;
-    });
-    const show = !q || cardMatches || rowMatchCount > 0;
-    card.classList.toggle("hidden", !show);
-    if (show) anyVisible = true;
-    const details = card.querySelector("details.skill-list");
-    if (details && q && rowMatchCount > 0 && !cardMatches) details.open = true;
+  items.forEach(item => {
+    const title = item.dataset.title;
+    const c = allCollections.find(x => x.title.toLowerCase() === title);
+    const titleMatch = !q || title.includes(q);
+    const skillMatch = q && c.skills.some(s => (s.name + " " + s.desc).toLowerCase().includes(q));
+    const show = !q || titleMatch || skillMatch;
+    item.classList.toggle("hidden", !show);
+    if (show) {
+      anyVisible = true;
+      if (!firstMatch) firstMatch = c.title;
+    }
   });
-  let empty = document.querySelector(".empty-state.search");
+
+  const railList = document.getElementById("railList");
+  let empty = railList.querySelector(".rail-empty");
   if (!anyVisible) {
     if (!empty) {
       empty = document.createElement("div");
-      empty.className = "empty-state search";
-      empty.textContent = "Tidak ada skill yang cocok dengan \"" + q + "\".";
-      document.getElementById("main").appendChild(empty);
+      empty.className = "rail-empty";
+      railList.appendChild(empty);
     }
-  } else if (empty) {
-    empty.remove();
+    empty.textContent = 'Tidak ada yang cocok dengan "' + q + '".';
+  } else {
+    if (empty) empty.remove();
+    const activeStillVisible = activeTitle && !document.getElementById("rail-" + slug(activeTitle)).classList.contains("hidden");
+    if (q && !activeStillVisible && firstMatch) select(firstMatch);
+  }
+
+  if (q && activeTitle) {
+    document.querySelectorAll(".skill-row").forEach(row => {
+      row.classList.toggle("hidden", !row.dataset.search.includes(q));
+    });
+  } else {
+    document.querySelectorAll(".skill-row").forEach(row => row.classList.remove("hidden"));
   }
 }
 </script>

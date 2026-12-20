@@ -6,7 +6,7 @@ untuk kebutuhan instalasi pribadi/backup. Hak cipta dan lisensi tetap milik repo
 
 ## Isi
 
-224 skill dari 14 paket:
+225 skill dari 15 paket:
 
 | Paket | Sumber | Lisensi | Jumlah skill |
 |---|---|---|---|
@@ -24,6 +24,7 @@ untuk kebutuhan instalasi pribadi/backup. Hak cipta dan lisensi tetap milik repo
 | Caveman (skill only) | [caveman](https://github.com/JuliusBrussee/caveman.git) | Apache-2.0 / MIT | 1 |
 | Superpowers | [superpowers](https://github.com/obra/superpowers.git) | MIT | 15 |
 | Claude BugHunter | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter.git) | MIT / CC BY 4.0 | 87 |
+| Graphify (skill only) | [graphify](https://github.com/Graphify-Labs/graphify.git) | Apache-2.0 / MIT | 1 |
 
 ## Cara pakai
 
