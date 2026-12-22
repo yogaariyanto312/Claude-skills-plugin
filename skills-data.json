@@ -911,6 +911,11 @@
           "desc": "Hunt CORS Misconfiguration — origin-reflection with credentials, null-origin trust, subdomain-regex bypass (unanchored vs unescaped-dot vs prefix-only), pre-flight (OPTIONS) gating bypass, postMessage origin checks. High only when an attacker-controlled origin can perform a CREDENTIALED cross-origin read of sensitive data and you have proven it in a browser. Use when testing API endpoints, SPAs, or any app emitting Access-Control-* headers."
         },
         {
+          "folder": "hunt-crypto",
+          "name": "hunt-crypto",
+          "desc": "Hunt non-JWT application cryptography flaws that pay — ECB cut-and-paste block forgery, CBC padding-oracle token decrypt/forge, length-extension against homemade H(secret‖msg) MACs, and static-IV / hardcoded-key client crypto. Reportable ONLY with a forged artifact, recovered plaintext, or decrypt — never 'looks like weak crypto'. JWT alg:none / key-confusion → hunt-jwt-crypto; weak/predictable reset-session tokens → hunt-ato / hunt-brute-force / hunt-session; TLS cipher suites → hunt-tls-network (mostly always-rejected). Use when an app round-trips an attacker-visible encrypted cookie, token, or signed blob you can tamper with and replay."
+        },
+        {
           "folder": "hunt-csrf",
           "name": "hunt-csrf",
           "desc": "Hunting skill for csrf vulnerabilities. Built from 18 cited public bug bounty reports including modern variants — SameSite=Lax sibling-subdomain bypass (Argo CD CVE-2024-22424), GraphQL mutations-via-GET (GitLab $3,370), framework-wide CSRF middleware disabled (Stripe Dashboard $5,000), path-traversal CSRF-token bypass (GitHub Enterprise CVE-2022-23732 $10k), Origin-omission bypass (TikTok $2,500), OAuth-state null-byte (Streamlabs), WebSocket CSRF / CSWSH (Coda), default-SameSite email-change → ATO (YoYo Games $400), social-account-link CSRF (HackerOne), JSON-CSRF via text/plain on email-change (TikTok $500). Use when hunting modern CSRF — heavy emphasis on chain-to-ATO patterns."
@@ -1242,6 +1247,19 @@
           "folder": "graphify",
           "name": "graphify",
           "desc": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the existing graph should answer the question before any raw file search. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools."
+        }
+      ]
+    },
+    {
+      "title": "Rust Anything (skill only)",
+      "repo": "https://github.com/erkamyaman/rust-anything",
+      "license": "MIT",
+      "stars": "17.9k",
+      "skills": [
+        {
+          "folder": "rust-anything",
+          "name": "rust-anything",
+          "desc": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust."
         }
       ]
     }

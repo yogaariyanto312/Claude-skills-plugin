@@ -6,7 +6,7 @@ untuk kebutuhan instalasi pribadi/backup. Hak cipta dan lisensi tetap milik repo
 
 ## Isi
 
-225 skill dari 15 paket:
+227 skill dari 16 paket:
 
 | Paket | Sumber | Lisensi | Jumlah skill |
 |---|---|---|---|
@@ -23,8 +23,9 @@ untuk kebutuhan instalasi pribadi/backup. Hak cipta dan lisensi tetap milik repo
 | Skills For Real Engineers | [mattpocock-skills](https://github.com/mattpocock/skills.git) | MIT | 27 |
 | Caveman (skill only) | [caveman](https://github.com/JuliusBrussee/caveman.git) | Apache-2.0 / MIT | 1 |
 | Superpowers | [superpowers](https://github.com/obra/superpowers.git) | MIT | 15 |
-| Claude BugHunter | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter.git) | MIT / CC BY 4.0 | 87 |
+| Claude BugHunter | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter.git) | MIT / CC BY 4.0 | 88 |
 | Graphify (skill only) | [graphify](https://github.com/Graphify-Labs/graphify.git) | Apache-2.0 / MIT | 1 |
+| Rust Anything (skill only) | [rust-anything](https://github.com/erkamyaman/rust-anything.git) | MIT | 1 |
 
 ## Cara pakai
 

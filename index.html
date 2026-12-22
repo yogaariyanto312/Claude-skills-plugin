@@ -363,6 +363,17 @@ const metaByTitle = {
     ],
     usage: 'Minta pemetaan/analisis struktur codebase, atau panggil langsung.<span class="ex">Contoh: "/graphify" pada folder project, atau "graphify-kan repo ini dan jelaskan arsitekturnya"</span>',
     note: { type: "danger", text: "Repo aslinya plugin dengan hook PreToolUse/SessionStart (jalan tiap Bash/Grep/Read/Glob lewat uvx) dan MCP server bawaan yang auto-aktif. SENGAJA hanya SKILL.md + references yang dipasang — hook dan MCP server tidak diaktifkan. Skill ini sendiri bisa memasang/upgrade paket Python graphifyy saat dipakai dan bisa clone repo dari URL yang kamu berikan." }
+  },
+  "Rust Anything (skill only)": {
+    purpose: "Dari Erkam Yaman — panduan agar Claude memandu migrasi kode (TypeScript, Python, Go, Java, dll.) ke Rust satu fungsi per satu, direkam dulu perilaku aslinya lalu dicocokkan hasil port-nya (diff/gate), pakai CLI rust-anything.",
+    bullets: [
+      "Port bertahap: profile → bridge → record perilaku asli → tulis Rust → diff/bench/gate",
+      "Mode whole-app: ganti seluruh aplikasi jadi Rust murni, bertahap di belakang \"front door\"",
+      "Mode new-app: bikin tool CLI baru di Rust, spec disetujui dulu baru diimplementasi",
+      "Panduan per bahasa (TS/JS, Python, Go, Ruby, Java, Kotlin, C, PHP, C#, PowerShell, Swift)"
+    ],
+    usage: 'Minta migrasi/port kode ke Rust, atau bikin CLI baru di Rust.<span class="ex">Contoh: "port fungsi parsing ini ke Rust" atau "migrasikan seluruh app ini ke Rust bertahap"</span>',
+    note: { type: "danger", text: "Skill ini cuma panduan teks — fungsinya bergantung pada CLI rust-anything (cargo install rust-anything) yang TIDAK saya pasang otomatis, karena cargo install mengompilasi dan menjalankan kode crate pihak ketiga. MCP server bawaan plugin-nya (auto-start rust-anything mcp) juga tidak diaktifkan. Tanpa CLI, skill ini pasif — Claude akan minta kamu install dulu kalau benar-benar mau dipakai, dan akan minta izin sebelum enable/record/go yang mengedit source atau menjalankan kode project kamu." }
   }
 };
 

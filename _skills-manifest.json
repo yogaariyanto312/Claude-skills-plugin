@@ -112,6 +112,14 @@
       "repoSubpath": "skills/graphify",
       "dest": "graphify",
       "note": "Skill file + references only. The plugin's auto-registered PreToolUse/SessionStart hooks (run uvx on every Bash/Grep/Read/Glob call) and its bundled MCP server were deliberately NOT installed."
+    },
+    {
+      "name": "rust-anything",
+      "repo": "https://github.com/erkamyaman/rust-anything.git",
+      "mode": "single",
+      "repoSubpath": "skills/rust-anything",
+      "dest": "rust-anything",
+      "note": "Skill file only (instructions for the agent to drive the rust-anything CLI). The CLI itself (cargo install rust-anything) was deliberately NOT installed, and the plugin's auto-registered MCP server (plugin/.mcp.json, starts `rust-anything mcp` on PATH) was NOT set up. Without the CLI the skill is inert; ask the user before running `cargo install rust-anything` or any command that edits source files (enable) or runs project code (record, go, fuzz)."
     }
   ]
 }
