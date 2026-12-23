@@ -6,7 +6,7 @@ untuk kebutuhan instalasi pribadi/backup. Hak cipta dan lisensi tetap milik repo
 
 ## Isi
 
-227 skill dari 16 paket:
+244 skill dari 17 paket:
 
 | Paket | Sumber | Lisensi | Jumlah skill |
 |---|---|---|---|
@@ -26,6 +26,7 @@ untuk kebutuhan instalasi pribadi/backup. Hak cipta dan lisensi tetap milik repo
 | Claude BugHunter | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter.git) | MIT / CC BY 4.0 | 88 |
 | Graphify (skill only) | [graphify](https://github.com/Graphify-Labs/graphify.git) | Apache-2.0 / MIT | 1 |
 | Rust Anything (skill only) | [rust-anything](https://github.com/erkamyaman/rust-anything.git) | MIT | 1 |
+| Anthropic Official (skills) | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official.git) | Apache-2.0 | 17 |
 
 ## Cara pakai
 

@@ -364,6 +364,19 @@ const metaByTitle = {
     usage: 'Minta pemetaan/analisis struktur codebase, atau panggil langsung.<span class="ex">Contoh: "/graphify" pada folder project, atau "graphify-kan repo ini dan jelaskan arsitekturnya"</span>',
     note: { type: "danger", text: "Repo aslinya plugin dengan hook PreToolUse/SessionStart (jalan tiap Bash/Grep/Read/Glob lewat uvx) dan MCP server bawaan yang auto-aktif. SENGAJA hanya SKILL.md + references yang dipasang — hook dan MCP server tidak diaktifkan. Skill ini sendiri bisa memasang/upgrade paket Python graphifyy saat dipakai dan bisa clone repo dari URL yang kamu berikan." }
   },
+  "Anthropic Official (skills)": {
+    purpose: "Dari Anthropic (repo claude-plugins-official) — 17 skill buatan Anthropic sendiri yang dipilih dari 44 plugin bawaannya: alat untuk membangun plugin/MCP/skill Claude Code, merapikan CLAUDE.md, membuat playground HTML interaktif, dan laporan pemakaian sesi.",
+    bullets: [
+      "plugin-dev (7 skill): panduan membuat plugin — struktur, command, agent, hook, MCP, settings, skill",
+      "mcp-server-dev (3 skill): bangun MCP server, MCP app (widget UI), dan bundel .mcpb",
+      "claude-automation-recommender & claude-md-improver: rekomendasi otomasi dan audit CLAUDE.md",
+      "playground, project-artifact: halaman HTML interaktif dan artifact status proyek",
+      "receipts, session-report: laporan pemakaian Claude Code dari transkrip lokal",
+      "math-olympiad: soal olimpiade dengan verifikasi adversarial"
+    ],
+    usage: 'Minta tugasnya langsung, skill terpilih otomatis dari deskripsinya.<span class="ex">Contoh: "audit CLAUDE.md di repo ini", "bantu bikin MCP server untuk API saya", "buatkan session report pemakaian saya minggu ini"</span>',
+    note: { type: "danger", text: "Repo ini adalah marketplace: 44 plugin bawaan + ±550 entri plugin pihak ketiga. SENGAJA hanya 17 skill mandiri dari plugin Anthropic yang disalin. Tidak dipasang: semua hook (claude-security, hookify, security-guidance, ralph-loop, output style), konfigurasi MCP/LSP, command, agent, dan seluruh plugin pihak ketiga. Skill yang butuh agent/hook plugin-nya (claude-security, math-proof) atau terlalu niche (claude-for-manufacturing, champion-kit, cwc-makers) juga dilewati. Skill receipts dan session-report membaca transkrip lokal di ~/.claude/projects." }
+  },
   "Rust Anything (skill only)": {
     purpose: "Dari Erkam Yaman — panduan agar Claude memandu migrasi kode (TypeScript, Python, Go, Java, dll.) ke Rust satu fungsi per satu, direkam dulu perilaku aslinya lalu dicocokkan hasil port-nya (diff/gate), pakai CLI rust-anything.",
     bullets: [

@@ -120,6 +120,24 @@
       "repoSubpath": "skills/rust-anything",
       "dest": "rust-anything",
       "note": "Skill file only (instructions for the agent to drive the rust-anything CLI). The CLI itself (cargo install rust-anything) was deliberately NOT installed, and the plugin's auto-registered MCP server (plugin/.mcp.json, starts `rust-anything mcp` on PATH) was NOT set up. Without the CLI the skill is inert; ask the user before running `cargo install rust-anything` or any command that edits source files (enable) or runs project code (record, go, fuzz)."
+    },
+    {
+      "name": "claude-plugins-official",
+      "repo": "https://github.com/anthropics/claude-plugins-official.git",
+      "mode": "all-subfolders-multi-root",
+      "repoSubpaths": [
+        "plugins/claude-code-setup/skills",
+        "plugins/claude-md-management/skills",
+        "plugins/mcp-server-dev/skills",
+        "plugins/playground/skills",
+        "plugins/project-artifact/skills",
+        "plugins/receipts/skills",
+        "plugins/session-report/skills",
+        "plugins/math-olympiad/skills",
+        "plugins/plugin-dev/skills"
+      ],
+      "destPrefix": "",
+      "note": "Curated first-party skills only (17 of ~44 bundled plugins). NOT installed: plugin hooks (claude-security, hookify, code-modernization, security-guidance, ralph-loop, output styles), MCP configs, LSP configs, commands/agents, ~500 third-party marketplace entries, and skills that need their plugin's agents/hooks or are niche (claude-security, math-proof, hookify, champion-kit, claude-for-manufacturing, cwc-makers, skill-creator/frontend-design already provided elsewhere)."
     }
   ]
 }
