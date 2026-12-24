@@ -199,9 +199,9 @@ textarea.prompt:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(99
 
   <footer>
     <nav aria-label="Tautan">
-      <a href="https://github.com/yogaariyanto312/Claude-skills-plugin" target="_blank" rel="noopener">Repo GitHub</a>
-      <a href="https://github.com/yogaariyanto312/Claude-skills-plugin/blob/main/_skills-manifest.json" target="_blank" rel="noopener">Manifest</a>
-      <a href="https://github.com/yogaariyanto312/Claude-skills-plugin/blob/main/_update-skills.ps1" target="_blank" rel="noopener">Skrip update</a>
+      <a href="https://github.com/yogaariyanto312/Gudang-skills-claude" target="_blank" rel="noopener">Repo GitHub</a>
+      <a href="https://github.com/yogaariyanto312/Gudang-skills-claude/blob/main/_skills-manifest.json" target="_blank" rel="noopener">Manifest</a>
+      <a href="https://github.com/yogaariyanto312/Gudang-skills-claude/blob/main/_update-skills.ps1" target="_blank" rel="noopener">Skrip update</a>
     </nav>
     <span>Skill dipasang manual ke <code>~/.claude/skills</code>; hook &amp; MCP sengaja tidak ikut.</span>
   </footer>
@@ -406,7 +406,7 @@ const metaByTitle = {
 
 const COLORS = ["#6366f1","#ef4444","#f59e0b","#10b981","#06b6d4","#8b5cf6","#ec4899","#3b82f6"];
 metaByTitle["Skill Pribadi"] = { purpose: "Skill milik kamu sendiri yang sudah ada di ~/.claude/skills sebelum gudang ini dibuat (antislop, yt-*, prd, catat, dst.). Tidak diunggah ke GitHub, hanya tampil di sini.", bullets: [], usage: "", note: null };
-const REPO = "https://github.com/yogaariyanto312/Claude-skills-plugin";
+const REPO = "https://github.com/yogaariyanto312/Gudang-skills-claude";
 const SITE = "https://claude.agooy.id/";
 const order = Object.keys(metaByTitle);
 const view = document.getElementById("view"), q = document.getElementById("q");
@@ -432,7 +432,7 @@ fetch("skills-data.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     '<span class="chip on"><span class="dot"></span><b>Plugin</b>' + plugins.length + '</span>' +
     '<span class="chip on"><span class="dot"></span><b>Skill</b>' + total + '</span>' +
     '<span class="chip on"><span class="dot"></span><b>Auto-update</b>Senin 09:00</span>' +
-    '<a class="chip on" href="' + REPO + '" target="_blank" rel="noopener"><span class="dot"></span><b>GitHub</b>Claude-skills-plugin</a>';
+    '<a class="chip on" href="' + REPO + '" target="_blank" rel="noopener"><span class="dot"></span><b>GitHub</b>Gudang-skills-claude</a>';
   route();
 }).catch(e => { view.innerHTML = '<div class="empty" style="display:block">Gagal memuat skills-data.json: ' + esc(e) + "</div>"; });
 
@@ -449,7 +449,7 @@ function route() {
   if (c) { detail(c); scrollTo(0, 0); } else if (p) { detailPlugin(p); scrollTo(0, 0); } else list();
 }
 
-function hit(s, term) { return (s.name + " " + s.desc).toLowerCase().includes(term); }
+function hit(s, term) { return (s.name + " " + s.desc + " " + (s.id || "")).toLowerCase().includes(term); }
 
 function pkgCard(c, i, term) {
   const idx = cols.indexOf(c), hits = term ? c.skills.filter(s => hit(s, term)).length : 0;
@@ -555,7 +555,7 @@ function list() {
 }
 
 function skillRows(list) {
-  return '<div class="files">' + (list.map(s => '<div class="file skill"><b>' + esc(s.name) + '</b><span>' + esc(s.desc) + '</span></div>').join("") || '<div class="file"><span>Tidak ada skill mandiri (isinya berupa konektor/perintah).</span></div>') + "</div>";
+  return '<div class="files">' + (list.map(s => '<div class="file skill"><b>' + esc(s.name) + '</b><span>' + esc(s.id || s.desc) + '</span></div>').join("") || '<div class="file"><span>Tidak ada skill mandiri (isinya berupa konektor/perintah).</span></div>') + "</div>";
 }
 
 function detail(c) {
