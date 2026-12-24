@@ -49,6 +49,8 @@ h2 small { color:var(--subtle); font-size:13px; font-weight:500; }
 .card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 @keyframes rise { 0% { opacity:0; transform:translateY(10px); } 100% { opacity:1; transform:none; } }
 .avatar { width:42px; height:42px; flex:0 0 auto; border-radius:12px; display:grid; place-items:center; font-weight:700; font-size:17px; color:#fff; background:var(--c); box-shadow:0 0 0 1px inset rgba(255,255,255,.12); }
+.avatar { position:relative; overflow:hidden; }
+.avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:var(--surface2); }
 .info { min-width:0; flex:1; }
 .name { font-weight:650; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .url { color:var(--subtle); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
@@ -376,6 +378,10 @@ const view = document.getElementById("view"), q = document.getElementById("q");
 let cols = [];
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function avatarHtml(c) {
+  const owner = c.repo.split("github.com/")[1].split("/")[0];
+  return '<img src="https://github.com/' + encodeURIComponent(owner) + '.png?size=96" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' + esc(c.title[0]);
+}
 const ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
 
 fetch("skills-data.json", { cache: "no-store" }).then(r => r.json()).then(d => {
@@ -411,7 +417,7 @@ function list() {
       const idx = cols.indexOf(c), repo = c.repo.replace("https://github.com/", "");
       const hits = term ? c.skills.filter(s => (s.name + " " + s.desc).toLowerCase().includes(term)).length : 0;
       return '<button type="button" class="card" style="--i:' + i + ';--c:' + COLORS[idx % COLORS.length] + '" data-slug="' + slug(c.title) + '">' +
-        '<div class="avatar">' + esc(c.title[0]) + '</div><div class="info"><div class="name">' + esc(c.title.replace(/ \(skill only\)| \(skills\)/, "")) + '</div>' +
+        '<div class="avatar">' + avatarHtml(c) + '</div><div class="info"><div class="name">' + esc(c.title.replace(/ \(skill only\)| \(skills\)/, "")) + '</div>' +
         '<div class="url">github.com/' + esc(repo) + '</div>' +
         '<div class="meta"><span class="badge">' + c.skills.length + ' skill</span>' +
         (c.stars ? '<span class="badge amber">★ ' + esc(c.stars) + '</span>' : '') +
