@@ -545,7 +545,7 @@ function list() {
   const pk = cols.filter(c => !term || c.title.toLowerCase().includes(term) || c.skills.some(s => hit(s, term)));
   const pl = plugins.filter(p => !term || p.name.toLowerCase().includes(term) || (p.desc || "").toLowerCase().includes(term) || p.skills.some(s => hit(s, term)));
   view.innerHTML = (term ? "" : installCard()) +
-    '<h2>Paket GitHub &amp; skill pribadi <small id="count">' + pk.length + '</small></h2><div class="grid">' + pk.map((c, i) => pkCard(c, i, term)).join("") + '</div>' +
+    '<h2>Paket GitHub &amp; skill pribadi <small id="count">' + pk.length + '</small></h2><div class="grid">' + pk.map((c, i) => pkgCard(c, i, term)).join("") + '</div>' +
     '<h2>Plugin terpasang <small>' + pl.length + '</small></h2><p class="sec-note">Plugin dari direktori aplikasi Claude dan marketplace GitHub. Dikelola aplikasi/Claude Code, bukan oleh repo gudang ini. Badge MCP = konektor layanan; hook = skrip yang jalan saat sesi mulai (sudah diaudit).</p><div class="grid">' +
     pl.map((p, i) => pluginCard(p, i, term)).join("") + '</div>' +
     '<div class="empty" id="empty" style="display:' + (pk.length + pl.length ? "none" : "block") + '">Tidak ada paket, plugin, atau skill yang cocok.</div>';
