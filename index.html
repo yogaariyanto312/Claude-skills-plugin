@@ -462,7 +462,7 @@ function pkgCard(c, i, term) {
 function pluginCard(p, i, term) {
   const hits = term ? p.skills.filter(s => hit(s, term)).length : 0;
   return '<button type="button" class="card" style="--i:' + i + ';--c:' + COLORS[(i + 3) % COLORS.length] + '" data-slug="plugin-' + slug(p.name) + '">' +
-    '<div class="avatar">' + esc(p.name[0].toUpperCase()) + '</div><div class="info"><div class="name">' + esc(p.name) + '</div>' +
+    '<div class="avatar">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") + esc(p.name[0].toUpperCase()) + '</div><div class="info"><div class="name">' + esc(p.name) + '</div>' +
     '<div class="url">' + esc(p.author || p.source) + '</div><div class="meta"><span class="badge">' + p.skills.length + ' skill</span>' +
     (p.mcp ? '<span class="badge green">' + p.mcp + ' MCP</span>' : '') + (p.hooks ? '<span class="badge red">hook</span>' : '') +
     (hits ? '<span>· ' + hits + ' cocok</span>' : '') + '</div></div>' + ARROW + '</button>';
