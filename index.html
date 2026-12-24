@@ -1,210 +1,178 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gudang Skill Claude Code</title>
-<meta name="claude:search" content="Katalog 15 paket skill dan plugin Claude Code yang terinstal (Three.js, GSAP, Graphify, genjutsu, founder-skill, marketingskills, superpowers, Claude-BugHunter, dll), dengan link GitHub, fungsi, cara pakai dan status auto-update. Tampilan panel registry dua kolom: daftar paket di kiri, detail di kanan, bisa dicari.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='5' y='11.5' width='38' height='33' rx='11' fill='%236366f1'/%3E%3Crect x='10.5' y='18' width='27' height='20' rx='6.5' fill='%230a0a0e'/%3E%3Crect x='17.25' y='24' width='4.5' height='8' rx='2.25' fill='%23f5f5f7'/%3E%3Crect x='26.25' y='24' width='4.5' height='8' rx='2.25' fill='%23f5f5f7'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('ct-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
 <style>
-  /* Layout idea: a registry/docs-site shell — fixed left rail listing every
-     package (searchable, counted), a master-detail pane on the right shows
-     the selected package. Collapses to a horizontal strip + stacked detail
-     on narrow screens. Tools-and-dashboards treatment: scanned, not read
-     top to bottom. */
-  :root {
-    --bg: #f4f5f7;
-    --rail: #ffffff;
-    --surface: #ffffff;
-    --surface-2: #eceef2;
-    --border: #dde1e8;
-    --text: #141821;
-    --text-dim: #5c6472;
-    --accent: #0d7c86;
-    --accent-ink: #ffffff;
-    --accent-soft: #dff0f1;
-    --good: #1f7a4d;
-    --good-soft: #e1f3e8;
-    --warn: #9a6400;
-    --warn-soft: #fbf0db;
-    --danger: #ad2a22;
-    --danger-soft: #fbe6e3;
-    --chip-bg: #eceef2;
-    --font-display: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    --font-body: "Manrope", system-ui, sans-serif;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0a0d13;
-      --rail: #10141c;
-      --surface: #10141c;
-      --surface-2: #171c27;
-      --border: #242c3b;
-      --text: #e9ecf3;
-      --text-dim: #8b93a6;
-      --accent: #4fd1d9;
-      --accent-ink: #06181a;
-      --accent-soft: #102c2e;
-      --good: #6fd19a;
-      --good-soft: #112a1d;
-      --warn: #e3b35b;
-      --warn-soft: #2c2410;
-      --danger: #ef8c82;
-      --danger-soft: #2c1512;
-      --chip-bg: #171c27;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0a0d13;
-    --rail: #10141c;
-    --surface: #10141c;
-    --surface-2: #171c27;
-    --border: #242c3b;
-    --text: #e9ecf3;
-    --text-dim: #8b93a6;
-    --accent: #4fd1d9;
-    --accent-ink: #06181a;
-    --accent-soft: #102c2e;
-    --good: #6fd19a;
-    --good-soft: #112a1d;
-    --warn: #e3b35b;
-    --warn-soft: #2c2410;
-    --danger: #ef8c82;
-    --danger-soft: #2c1512;
-    --chip-bg: #171c27;
-    color-scheme: dark;
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; height: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.5;
-  }
-  a { color: var(--accent); }
-  code { font-family: var(--font-display); }
-
-  .shell {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    height: 100vh;
-  }
-
-  /* ---- Rail (left) ---- */
-  .rail {
-    background: var(--rail);
-    border-right: 1px solid var(--border);
-    display: flex; flex-direction: column;
-    min-height: 0;
-  }
-  .rail-head { padding: 18px 16px 12px; border-bottom: 1px solid var(--border); }
-  .rail-head h1 {
-    font-family: var(--font-display); font-size: 15px; margin: 0 0 2px;
-    letter-spacing: -0.01em; text-wrap: balance;
-  }
-  .rail-head .stats { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-  .rail-head .stats b { color: var(--text); }
-  #search {
-    margin-top: 10px; width: 100%;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px;
-    color: var(--text); font-family: var(--font-body); font-size: 13.5px;
-    padding: 8px 10px;
-  }
-  #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-  .rail-list { flex: 1; overflow-y: auto; padding: 8px; }
-  .rail-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
-    color: var(--text); font-family: var(--font-body); font-size: 13.5px;
-    padding: 9px 10px; border-radius: 8px; margin-bottom: 1px;
-  }
-  .rail-item:hover { background: var(--surface-2); }
-  .rail-item[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-  .rail-item .n { font-family: var(--font-display); font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-  .rail-item[aria-current="true"] .n { color: var(--accent); }
-  .rail-item.hidden { display: none; }
-  .rail-empty { padding: 14px 10px; font-size: 13px; color: var(--text-dim); }
-
-  .rail-foot { padding: 12px 16px 16px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-dim); }
-  .rail-foot code { font-size: 10.5px; background: var(--chip-bg); padding: 1px 4px; border-radius: 4px; }
-
-  /* ---- Detail (right) ---- */
-  .detail { overflow-y: auto; min-height: 0; }
-  .detail-inner { max-width: 760px; margin: 0 auto; padding: 32px 28px 60px; }
-
-  .pkg-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
-  .pkg-head h2 { font-family: var(--font-display); font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .pkg-head h2 a { color: var(--text); text-decoration: none; }
-  .pkg-head h2 a:hover { color: var(--accent); }
-  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; font-family: var(--font-display); color: var(--text-dim); }
-  .badge { padding: 2px 8px; border-radius: 6px; background: var(--chip-bg); border: 1px solid var(--border); }
-  .skillcount { font-size: 12.5px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
-
-  .purpose { margin: 16px 0 14px; color: var(--text); font-size: 15px; max-width: 62ch; }
-
-  .section-label { font-family: var(--font-display); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 18px 0 8px; }
-  ul.bullets { margin: 0; padding-left: 18px; font-size: 14px; }
-  ul.bullets li { margin: 4px 0; }
-
-  .usage-box {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 15px; font-size: 13.5px;
-  }
-  .usage-box code { font-size: 12.5px; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
-  .usage-box .ex { display: block; margin-top: 6px; font-style: italic; color: var(--text-dim); }
-
-  .note {
-    display: flex; gap: 8px; align-items: flex-start;
-    border-radius: 10px; padding: 10px 13px; font-size: 13px; margin-top: 16px;
-  }
-  .note.warn { background: var(--warn-soft); color: var(--warn); }
-  .note.danger { background: var(--danger-soft); color: var(--danger); }
-  .note.good { background: var(--good-soft); color: var(--good); }
-  .note .dot { flex: none; font-family: var(--font-display); }
-
-  .skill-table { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-  .skill-row { padding: 10px 14px; font-size: 13px; border-top: 1px solid var(--border); }
-  .skill-row:first-child { border-top: none; }
-  .skill-row.hidden { display: none; }
-  .skill-row b { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; }
-  .skill-row .d { color: var(--text-dim); display: block; margin-top: 2px; }
-
-  .empty-detail { color: var(--text-dim); font-size: 14px; padding: 40px 0; }
-
-  @media (max-width: 760px) {
-    .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; min-height: 100vh; }
-    .rail { border-right: none; border-bottom: 1px solid var(--border); }
-    .rail-list { display: flex; flex-direction: row; overflow-x: auto; overflow-y: visible; gap: 4px; padding: 10px; }
-    .rail-item { width: auto; white-space: nowrap; flex: none; }
-    .rail-foot { display: none; }
-    .detail-inner { padding: 22px 16px 48px; }
-  }
+:root { --canvas:#0a0a0e; --surface:#121216; --surface2:#1a1a22; --elevated:#22222c; --border:#26262e; --fg:#f5f5f7; --muted:#a1a1aa; --subtle:#6b6b76; --accent:#6366f1; --accent-hover:#7577f3; --success:#10b981; --warning:#f59e0b; --danger:#ef4444; --soft:#d6d6dc; --accent-text:#a5b4fc; --note-text:#fde68a; --mark-text:#fcd34d; --shadow:rgba(0,0,0,.6); --font:Inter,"Segoe UI",system-ui,-apple-system,sans-serif; color-scheme:dark; }
+:root[data-theme="light"] { --canvas:#f6f6f8; --surface:#ffffff; --surface2:#f1f1f5; --elevated:#e8e8ef; --border:#e2e2ea; --fg:#15151c; --muted:#52525c; --subtle:#6b6b76; --accent:#4f46e5; --accent-hover:#4338ca; --soft:#33333d; --accent-text:#4338ca; --note-text:#92400e; --mark-text:#92400e; --shadow:rgba(20,20,40,.14); color-scheme:light; }
+* { box-sizing:border-box; }
+html { background:var(--canvas); }
+body { margin:0; min-height:100vh; background:var(--canvas); color:var(--fg); font:15px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+.wrap { position:relative; max-width:1120px; margin:0 auto; padding:40px 24px 56px; }
+header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.logo { width:60px; height:60px; flex:0 0 auto; }
+.logo .eye { transform-origin:center center; animation:blink 5s ease infinite; }
+@keyframes blink { 0%,94%,100% { transform:scaleY(1); } 96% { transform:scaleY(.15); } }
+.brand { min-width:0; flex:1 1 200px; }
+.brand h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+.brand p { margin:2px 0 0; color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+.brand p a { color:var(--accent-text); }
+.brand code, .doc code { font:13px/1.4 Consolas,ui-monospace,monospace; }
+.search { margin-left:auto; position:relative; flex:0 1 340px; min-width:220px; }
+.search input { width:100%; height:44px; padding:0 16px 0 42px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--fg); font:inherit; outline:none; transition:border-color .2s, box-shadow .2s; }
+.search input:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(99,102,241,.18); }
+.search svg { position:absolute; left:15px; top:13px; width:18px; height:18px; color:var(--subtle); }
+.services { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 8px; }
+.chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); font-size:13px; color:var(--muted); transition:background-color .2s, border-color .2s; }
+.chip b { color:var(--fg); font-weight:600; }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--subtle); flex:0 0 auto; }
+.chip.on .dot { background:var(--success); box-shadow:0 0 0 3px rgba(16,185,129,.18); }
+a.chip:hover { border-color:var(--elevated); background:var(--surface2); }
+h2 { display:flex; align-items:baseline; gap:10px; margin:36px 0 14px; font-size:17px; letter-spacing:-.01em; }
+h2 small { color:var(--subtle); font-size:13px; font-weight:500; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+.card { position:relative; display:flex; gap:14px; align-items:flex-start; padding:18px; border-radius:18px; background:var(--surface); border:1px solid var(--border); cursor:pointer; text-align:left; color:inherit; width:100%; transition:transform .22s, border-color .22s, background-color .22s, box-shadow .22s; animation:rise .45s ease both; animation-delay:calc(var(--i,0) * 35ms); }
+.card:hover { transform:translateY(-3px); border-color:rgba(99,102,241,.55); background:var(--surface2); box-shadow:0 12px 30px -12px var(--shadow); }
+.card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@keyframes rise { 0% { opacity:0; transform:translateY(10px); } 100% { opacity:1; transform:none; } }
+.avatar { width:42px; height:42px; flex:0 0 auto; border-radius:12px; display:grid; place-items:center; font-weight:700; font-size:17px; color:#fff; background:var(--c); box-shadow:0 0 0 1px inset rgba(255,255,255,.12); }
+.info { min-width:0; flex:1; }
+.name { font-weight:650; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.url { color:var(--subtle); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+.meta { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--subtle); flex-wrap:wrap; }
+.badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em; background:rgba(99,102,241,.14); color:var(--accent-text); }
+.badge.green { background:rgba(16,185,129,.14); color:rgb(110,231,183); }
+.badge.amber { background:rgba(245,158,11,.14); color:rgb(252,211,77); }
+.badge.gray { background:rgba(161,161,170,.12); color:var(--muted); }
+[data-theme="light"] .badge.green { color:rgb(4,120,87); }
+[data-theme="light"] .badge.amber { color:rgb(180,83,9); }
+.arrow { color:var(--subtle); transition:transform .22s, color .22s; flex:0 0 auto; margin-top:2px; }
+.card:hover .arrow { transform:translateX(3px); color:var(--accent-hover); }
+.files { border-radius:18px; border:1px solid var(--border); background:var(--surface); overflow:hidden; }
+.file { display:flex; justify-content:space-between; gap:16px; padding:12px 18px; font-size:14px; transition:background-color .2s; }
+.file + .file { border-top:1px solid var(--border); }
+.file:hover { background:var(--surface2); }
+.file span:last-child { color:var(--subtle); flex:0 0 auto; }
+.file.skill { align-items:baseline; }
+.file.skill b { flex:0 0 auto; min-width:190px; max-width:230px; font-weight:600; overflow-wrap:anywhere; }
+.file.skill span:last-child { flex:1; font-size:13px; line-height:1.45; }
+.empty { display:none; padding:28px; text-align:center; color:var(--subtle); border:1px dashed var(--border); border-radius:18px; }
+footer { margin-top:44px; color:var(--subtle); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+footer code { color:var(--muted); }
+footer nav { display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer nav a { color:var(--muted); }
+footer nav a:hover { color:var(--fg); text-decoration:underline; text-underline-offset:3px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; }
+.tabs button, .tabs a { padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:13px; cursor:pointer; transition:background-color .2s, color .2s, border-color .2s; }
+.tabs button:hover, .tabs a:hover { background:var(--surface2); color:var(--fg); }
+.tabs .on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.doc { margin-top:20px; max-width:840px; padding:32px 36px; border-radius:18px; background:var(--surface); border:1px solid var(--border); animation:rise .45s ease both; }
+.doc h1 { margin:0 0 10px; font-size:26px; letter-spacing:-.02em; }
+.doc h3 { margin:30px 0 10px; font-size:15px; color:var(--accent-text); }
+.doc p, .doc li { color:var(--soft); overflow-wrap:anywhere; }
+.doc p { margin:8px 0; }
+.doc ul { margin:8px 0; padding-left:22px; }
+.doc li { margin:6px 0; }
+.doc li::marker { color:var(--accent); font-weight:700; }
+.doc strong { color:var(--fg); }
+.doc code { padding:2px 6px; border-radius:6px; background:var(--surface2); color:var(--accent-text); }
+.doc a { color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; }
+.doc .note { margin:14px 0; padding:12px 16px; border-left:3px solid var(--warning); border-radius:0 12px 12px 0; background:rgba(245,158,11,.07); color:var(--note-text); }
+.doc .note.danger { border-left-color:var(--danger); background:rgba(239,68,68,.07); }
+.doc .note.good { border-left-color:var(--success); background:rgba(16,185,129,.07); }
+.doc .usage { padding:14px 16px; border-radius:12px; background:var(--surface2); color:var(--soft); }
+.doc .usage .ex { display:block; margin-top:8px; font:13px/1.5 Consolas,ui-monospace,monospace; color:var(--accent-text); }
+.doc .files { margin-top:10px; }
+.theme { position:relative; flex:0 0 auto; width:44px; height:44px; padding:0; border-radius:50%; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--fg); display:grid; place-items:center; transition:transform .35s cubic-bezier(.34,1.56,.64,1), border-color .2s, background-color .2s, box-shadow .25s; }
+.theme:hover { transform:translateY(-2px) rotate(-8deg); border-color:var(--accent); box-shadow:0 0 0 5px rgba(99,102,241,.16); }
+.theme:active { transform:scale(.9); transition-duration:.12s; }
+.theme:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.theme svg { width:22px; height:22px; overflow:visible; }
+.theme .core { transition:r .5s cubic-bezier(.34,1.56,.64,1); }
+.theme .bite { transition:cx .55s cubic-bezier(.34,1.56,.64,1), cy .55s cubic-bezier(.34,1.56,.64,1); }
+.theme .rays { transform-origin:12px 12px; transition:transform .6s cubic-bezier(.34,1.56,.64,1), opacity .3s; }
+[data-theme="dark"] .theme .core { r:8px; }
+[data-theme="dark"] .theme .bite { cx:17px; cy:7px; }
+[data-theme="dark"] .theme .rays { transform:rotate(-90deg) scale(.4); opacity:0; }
+[data-theme="light"] .theme .core { r:5px; }
+[data-theme="light"] .theme .bite { cx:30px; cy:-6px; }
+.theme::after { content:""; position:absolute; inset:-1px; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none; }
+.theme.ping::after { animation:ping .6s ease-out 1; }
+@keyframes ping { 0% { opacity:.7; transform:scale(1); } 100% { opacity:0; transform:scale(1.8); } }
+#aperture { position:fixed; inset:0; width:100%; height:100%; z-index:50; pointer-events:none; display:none; }
+@media (max-width:640px) {
+  .wrap { padding:24px 16px 40px; }
+  .search { order:3; flex-basis:100%; min-width:0; }
+  .doc { padding:22px 18px; }
+  .doc h1 { font-size:22px; }
+  .grid { grid-template-columns:minmax(0,1fr); }
+  .file.skill { flex-direction:column; gap:2px; }
+  .file.skill b { max-width:none; min-width:0; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
-<div class="shell">
-  <nav class="rail">
-    <div class="rail-head">
-      <h1>Gudang Skill Claude Code</h1>
-      <div class="stats" id="stats">memuat…</div>
-      <input id="search" type="text" placeholder="Cari paket atau skill…" autocomplete="off">
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 60 60" aria-hidden="true">
+      <g transform="translate(6 10)">
+        <rect x="1.5" y="23" width="5" height="12" rx="2.5" fill="#6366f1"></rect>
+        <rect x="41.5" y="23" width="5" height="12" rx="2.5" fill="#6366f1"></rect>
+        <rect x="22.75" y="6.5" width="2.5" height="7" rx="1.25" fill="#6366f1"></rect>
+        <circle cx="24" cy="6.25" r="3.25" fill="#a5b4fc"></circle>
+        <rect x="5" y="11.5" width="38" height="33" rx="11" fill="#6366f1"></rect>
+        <rect x="10.5" y="18" width="27" height="20" rx="6.5" fill="#0a0a0e"></rect>
+        <rect class="eye" x="17.25" y="24" width="4.5" height="8" rx="2.25" fill="#f5f5f7"></rect>
+        <rect class="eye" x="26.25" y="24" width="4.5" height="8" rx="2.25" fill="#f5f5f7"></rect>
+      </g>
+    </svg>
+    <div class="brand">
+      <h1>Gudang Skill</h1>
+      <p id="sub">Memuat paket…</p>
     </div>
-    <div class="rail-list" id="railList"></div>
-    <div class="rail-foot">
-      <div><b style="color:var(--text)">Auto-update:</b> tugas terjadwal Windows tiap Senin 09:00 lewat <code>_update-skills.ps1</code>.</div>
-    </div>
-  </nav>
-  <main class="detail" id="detail">
-    <div class="detail-inner"><div class="empty-detail">Memuat katalog…</div></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="Cari paket atau skill…" aria-label="Cari paket atau skill" autocomplete="off">
+    </label>
+    <button class="theme" id="theme" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="moon"><rect x="-8" y="-8" width="40" height="40" fill="#fff"></rect><circle class="bite" cx="30" cy="-6" r="7" fill="#000"></circle></mask>
+        <circle class="core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon)"></circle>
+        <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path></g>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <div class="services" id="chips"></div>
+    <div id="view"></div>
   </main>
+
+  <footer>
+    <nav aria-label="Tautan">
+      <a href="https://github.com/yogaariyanto312/Claude-skills-plugin" target="_blank" rel="noopener">Repo GitHub</a>
+      <a href="https://github.com/yogaariyanto312/Claude-skills-plugin/blob/main/_skills-manifest.json" target="_blank" rel="noopener">Manifest</a>
+      <a href="https://github.com/yogaariyanto312/Claude-skills-plugin/blob/main/_update-skills.ps1" target="_blank" rel="noopener">Skrip update</a>
+    </nav>
+    <span>Skill dipasang manual ke <code>~/.claude/skills</code>; hook &amp; MCP sengaja tidak ikut.</span>
+  </footer>
 </div>
+<canvas id="aperture" aria-hidden="true"></canvas>
 
 <script>
 const metaByTitle = {
@@ -401,132 +369,156 @@ const metaByTitle = {
   }
 };
 
-const collectionOrder = Object.keys(metaByTitle);
-let allCollections = [];
-let activeTitle = null;
 
-fetch("skills-data.json", { cache: "no-store" }).then(r => r.json()).then(render).catch(err => {
-  document.getElementById("detail").innerHTML =
-    '<div class="detail-inner"><div class="empty-detail">Gagal memuat skills-data.json: ' + err + "</div></div>";
+const COLORS = ["#6366f1","#ef4444","#f59e0b","#10b981","#06b6d4","#8b5cf6","#ec4899","#3b82f6"];
+const order = Object.keys(metaByTitle);
+const view = document.getElementById("view"), q = document.getElementById("q");
+let cols = [];
+const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+
+fetch("skills-data.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  cols = d.collections.slice().sort((a, b) => order.indexOf(a.title) - order.indexOf(b.title));
+  const total = cols.reduce((n, c) => n + c.skills.length, 0);
+  document.getElementById("sub").innerHTML = cols.length + " paket · " + total + " skill terpasang di <code>~/.claude/skills</code>";
+  document.getElementById("chips").innerHTML =
+    '<span class="chip on"><span class="dot"></span><b>Paket</b>' + cols.length + '</span>' +
+    '<span class="chip on"><span class="dot"></span><b>Skill</b>' + total + '</span>' +
+    '<span class="chip on"><span class="dot"></span><b>Auto-update</b>Senin 09:00</span>' +
+    '<a class="chip on" href="https://github.com/yogaariyanto312/Claude-skills-plugin" target="_blank" rel="noopener"><span class="dot"></span><b>GitHub</b>Claude-skills-plugin</a>';
+  route();
+}).catch(e => { view.innerHTML = '<div class="empty" style="display:block">Gagal memuat skills-data.json: ' + esc(e) + "</div>"; });
+
+addEventListener("hashchange", route);
+q.addEventListener("input", () => { if (location.hash) location.hash = ""; else route(); });
+q.addEventListener("keydown", ev => {
+  if (ev.key === "Enter") { const v = [...view.querySelectorAll("button.card")]; if (v.length === 1) v[0].click(); }
 });
 
-function render(data) {
-  allCollections = data.collections
-    .slice()
-    .sort((a, b) => collectionOrder.indexOf(a.title) - collectionOrder.indexOf(b.title));
-
-  const totalSkills = allCollections.reduce((n, c) => n + c.skills.length, 0);
-  document.getElementById("stats").innerHTML =
-    "<b>" + allCollections.length + "</b> paket &middot; <b>" + totalSkills + "</b> skill terpasang";
-
-  const railList = document.getElementById("railList");
-  allCollections.forEach(c => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = "rail-item";
-    item.id = "rail-" + slug(c.title);
-    item.dataset.title = c.title.toLowerCase();
-    item.innerHTML = "<span>" + c.title + "</span><span class=\"n\">" + c.skills.length + "</span>";
-    item.addEventListener("click", () => select(c.title));
-    railList.appendChild(item);
-  });
-
-  select(allCollections[0].title);
-  document.getElementById("search").addEventListener("input", (e) => filterAll(e.target.value.trim().toLowerCase()));
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const c = cols.find(x => slug(x.title) === h);
+  if (c) { q.value = q.value; detail(c); scrollTo(0, 0); } else list();
 }
 
-function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
-
-function select(title) {
-  activeTitle = title;
-  document.querySelectorAll(".rail-item").forEach(el => {
-    el.setAttribute("aria-current", el.id === "rail-" + slug(title) ? "true" : "false");
-  });
-  const c = allCollections.find(x => x.title === title);
-  const detail = document.getElementById("detail");
-  detail.innerHTML = "";
-  detail.appendChild(renderDetail(c));
-  detail.scrollTop = 0;
+function list() {
+  const term = q.value.trim().toLowerCase();
+  const items = cols.filter(c => !term || c.title.toLowerCase().includes(term) || c.skills.some(s => (s.name + " " + s.desc).toLowerCase().includes(term)));
+  const shownSkills = items.reduce((n, c) => n + c.skills.length, 0);
+  view.innerHTML = '<h2>Paket <small id="count">' + items.length + '</small></h2><div class="grid">' +
+    items.map((c, i) => {
+      const idx = cols.indexOf(c), repo = c.repo.replace("https://github.com/", "");
+      const hits = term ? c.skills.filter(s => (s.name + " " + s.desc).toLowerCase().includes(term)).length : 0;
+      return '<button type="button" class="card" style="--i:' + i + ';--c:' + COLORS[idx % COLORS.length] + '" data-slug="' + slug(c.title) + '">' +
+        '<div class="avatar">' + esc(c.title[0]) + '</div><div class="info"><div class="name">' + esc(c.title.replace(/ \(skill only\)| \(skills\)/, "")) + '</div>' +
+        '<div class="url">github.com/' + esc(repo) + '</div>' +
+        '<div class="meta"><span class="badge">' + c.skills.length + ' skill</span>' +
+        (c.stars ? '<span class="badge amber">★ ' + esc(c.stars) + '</span>' : '') +
+        '<span>' + esc(c.license) + '</span>' + (hits ? '<span>· ' + hits + ' cocok</span>' : '') + '</div></div>' + ARROW + '</button>';
+    }).join("") + '</div><div class="empty" id="empty" style="display:' + (items.length ? "none" : "block") + '">Tidak ada paket atau skill yang cocok.</div>' +
+    '<h2>Cara kerja <small>3</small></h2><div class="files">' +
+    '<div class="file"><span>Pasang: salin folder skill ke ~/.claude/skills</span><span>manual</span></div>' +
+    '<div class="file"><span>Update: _update-skills.ps1 (Windows Scheduled Task)</span><span>Senin 09:00</span></div>' +
+    '<div class="file"><span>Sumber kebenaran: _skills-manifest.json</span><span>repo &amp; branch</span></div></div>';
+  view.querySelectorAll("button.card").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.slug; }));
 }
 
-function renderDetail(c) {
-  const meta = metaByTitle[c.title] || { purpose: "", bullets: [], usage: "", note: null };
-  const wrap = document.createElement("div");
-  wrap.className = "detail-inner";
-
-  const noteHtml = meta.note
-    ? '<div class="note ' + meta.note.type + '"><span class="dot">' +
-      (meta.note.type === "danger" ? "⚠" : meta.note.type === "warn" ? "ℹ" : "✓") +
-      "</span><span>" + meta.note.text + "</span></div>"
-    : "";
-
-  const bulletsHtml = meta.bullets.map(b => "<li>" + b + "</li>").join("");
-  const skillsHtml = '<div class="skill-table">' + c.skills.map(skillRowHtml).join("") + "</div>";
-
-  wrap.innerHTML =
-    '<div class="pkg-head">' +
-      "<div>" +
-        "<h2><a href=\"" + c.repo + "\" target=\"_blank\" rel=\"noopener\">" + c.title + " ↗</a></h2>" +
-        '<div class="meta-row"><span class="badge">' + c.license + '</span><span class="badge">★ ' + c.stars + "</span></div>" +
-      "</div>" +
-      '<div class="skillcount">' + c.skills.length + " skill</div>" +
-    "</div>" +
-    '<p class="purpose">' + meta.purpose + "</p>" +
-    (meta.bullets.length ? '<div class="section-label">Fungsi &amp; kegunaan</div><ul class="bullets">' + bulletsHtml + "</ul>" : "") +
-    (meta.usage ? '<div class="section-label">Cara pakai</div><div class="usage-box">' + meta.usage + "</div>" : "") +
-    noteHtml +
-    '<div class="section-label">Daftar skill (' + c.skills.length + ')</div>' +
-    skillsHtml;
-
-  return wrap;
+function detail(c) {
+  const m = metaByTitle[c.title] || { purpose: "", bullets: [], usage: "", note: null };
+  const term = q.value.trim().toLowerCase();
+  const rows = c.skills.filter(s => !term || (s.name + " " + s.desc).toLowerCase().includes(term));
+  const tabs = cols.map(x => '<button type="button" data-slug="' + slug(x.title) + '"' + (x === c ? ' class="on"' : "") + '>' + esc(x.title.replace(/ \(skill only\)| \(skills\)/, "")) + '</button>').join("");
+  const note = m.note ? '<div class="note ' + m.note.type + '">' + m.note.text + "</div>" : "";
+  view.innerHTML =
+    '<div class="tabs"><a href="#" id="back">← Semua paket</a></div>' +
+    '<div class="doc"><h1><a href="' + esc(c.repo) + '" target="_blank" rel="noopener">' + esc(c.title) + ' ↗</a></h1>' +
+    '<div class="meta" style="margin:0 0 6px"><span class="badge">' + esc(c.license) + '</span>' + (c.stars ? '<span class="badge amber">★ ' + esc(c.stars) + "</span>" : "") + '<span class="badge green">' + c.skills.length + ' skill</span></div>' +
+    '<p>' + m.purpose + '</p>' +
+    (m.bullets.length ? '<h3>Fungsi &amp; kegunaan</h3><ul>' + m.bullets.map(b => "<li>" + b + "</li>").join("") + "</ul>" : "") +
+    (m.usage ? '<h3>Cara pakai</h3><div class="usage">' + m.usage + "</div>" : "") + note +
+    '<h3>Daftar skill <small style="color:var(--subtle);font-weight:500">' + rows.length + '</small></h3><div class="files">' +
+    rows.map(s => '<div class="file skill"><b>' + esc(s.name) + '</b><span>' + esc(s.desc) + '</span></div>').join("") + "</div></div>";
+  document.getElementById("back").addEventListener("click", e => { e.preventDefault(); location.hash = ""; });
 }
 
-function skillRowHtml(s) {
-  const safeDesc = (s.desc || "").replace(/</g, "&lt;");
-  return '<div class="skill-row" data-search="' + (s.name + " " + s.desc).toLowerCase().replace(/"/g, "&quot;") + '">' +
-    "<b>" + s.name + "</b><span class=\"d\">" + safeDesc + "</span></div>";
-}
 
-function filterAll(q) {
-  const items = document.querySelectorAll(".rail-item");
-  let firstMatch = null;
-  let anyVisible = false;
-  items.forEach(item => {
-    const title = item.dataset.title;
-    const c = allCollections.find(x => x.title.toLowerCase() === title);
-    const titleMatch = !q || title.includes(q);
-    const skillMatch = q && c.skills.some(s => (s.name + " " + s.desc).toLowerCase().includes(q));
-    const show = !q || titleMatch || skillMatch;
-    item.classList.toggle("hidden", !show);
-    if (show) {
-      anyVisible = true;
-      if (!firstMatch) firstMatch = c.title;
-    }
-  });
-
-  const railList = document.getElementById("railList");
-  let empty = railList.querySelector(".rail-empty");
-  if (!anyVisible) {
-    if (!empty) {
-      empty = document.createElement("div");
-      empty.className = "rail-empty";
-      railList.appendChild(empty);
-    }
-    empty.textContent = 'Tidak ada yang cocok dengan "' + q + '".';
-  } else {
-    if (empty) empty.remove();
-    const activeStillVisible = activeTitle && !document.getElementById("rail-" + slug(activeTitle)).classList.contains("hidden");
-    if (q && !activeStillVisible && firstMatch) select(firstMatch);
+(function () {
+  var btn = document.getElementById('theme'), cv = document.getElementById('aperture'), ctx = cv.getContext('2d'), busy = false;
+  var root = document.documentElement;
+  function sync() {
+    var dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+    btn.title = btn.getAttribute('aria-label');
   }
-
-  if (q && activeTitle) {
-    document.querySelectorAll(".skill-row").forEach(row => {
-      row.classList.toggle("hidden", !row.dataset.search.includes(q));
-    });
-  } else {
-    document.querySelectorAll(".skill-row").forEach(row => row.classList.remove("hidden"));
+  function apply(t) {
+    root.dataset.theme = t;
+    try { localStorage.setItem('ct-theme', t); } catch (e) {}
+    sync();
   }
-}
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function shade(hex, k) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+    function f(c) { return Math.max(0, Math.min(255, Math.round(c + (k > 0 ? (255 - c) * k : c * k)))); }
+    return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
+  }
+  function draw(cx, cy, reach, open, color, dark) {
+    var N = 8, w = cv.width, h = cv.height, dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var r = Math.max(0.001, open * reach / Math.cos(Math.PI / N)), turn = (1 - open) * Math.PI * 0.55, v = [], d = [], L = reach * 3;
+    for (var k = 0; k < N; k++) {
+      var a = turn + k * 2 * Math.PI / N;
+      v.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    for (k = 0; k < N; k++) {
+      var p = v[k], q = v[(k + 1) % N], dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy) || 1;
+      d.push([dx / len, dy / len]);
+    }
+    for (k = 0; k < N; k++) {
+      var a1 = v[(k + 1) % N], a2 = v[(k + 2) % N], s1 = d[k], s2 = d[(k + 1) % N];
+      ctx.beginPath();
+      ctx.moveTo(a1[0], a1[1]);
+      ctx.lineTo(a2[0], a2[1]);
+      ctx.lineTo(a2[0] + s2[0] * L, a2[1] + s2[1] * L);
+      ctx.lineTo(a1[0] + s1[0] * L, a1[1] + s1[1] * L);
+      ctx.closePath();
+      ctx.fillStyle = shade(color, (k % 2 ? 1 : -1) * (dark ? .06 : .035));
+      ctx.fill();
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.08)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+  function run(next) {
+    var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    var W = innerWidth, H = innerHeight, dpr = window.devicePixelRatio || 1;
+    var reach = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy)) * 1.05;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.display = 'block';
+    var color = next === 'dark' ? '#0a0a0e' : '#f6f6f8', dark = next === 'dark';
+    var close = 520, hold = 80, openT = 600, t0 = performance.now(), swapped = false;
+    busy = true;
+    (function frame(now) {
+      var t = now - t0, open;
+      if (t < close) open = 1 - ease(t / close);
+      else if (t < close + hold) open = 0;
+      else open = ease(Math.min(1, (t - close - hold) / openT));
+      if (!swapped && t >= close) { swapped = true; apply(next); }
+      draw(cx, cy, reach, open, color, dark);
+      if (t < close + hold + openT) requestAnimationFrame(frame);
+      else { cv.style.display = 'none'; busy = false; }
+    })(t0);
+  }
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    btn.classList.remove('ping'); void btn.offsetWidth; btn.classList.add('ping');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(next); return; }
+    run(next);
+  });
+  sync();
+})();
+
 </script>
 </body>
 </html>
