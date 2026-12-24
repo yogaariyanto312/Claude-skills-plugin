@@ -407,6 +407,7 @@ const metaByTitle = {
 const COLORS = ["#6366f1","#ef4444","#f59e0b","#10b981","#06b6d4","#8b5cf6","#ec4899","#3b82f6"];
 metaByTitle["Skill Pribadi"] = { purpose: "Skill milik kamu sendiri yang sudah ada di ~/.claude/skills sebelum gudang ini dibuat (antislop, yt-*, prd, catat, dst.). Tidak diunggah ke GitHub, hanya tampil di sini.", bullets: [], usage: "", note: null };
 const REPO = "https://github.com/yogaariyanto312/Claude-skills-plugin";
+const SITE = "https://claude.agooy.id/";
 const order = Object.keys(metaByTitle);
 const view = document.getElementById("view"), q = document.getElementById("q");
 let cols = [], plugins = [], selected = null;
@@ -497,9 +498,9 @@ function buildPrompt() {
     ? "Salin SEMUA folder di level atas repo yang berisi file SKILL.md, ditambah folder _jutsu (dipakai bersama oleh skill genjutsu) (abaikan file lain di akar repo: README.md, index.html, skills-data.json, .nojekyll, .gitignore)."
     : "Salin HANYA folder skill berikut (masing-masing berisi SKILL.md), jangan yang lain:\n" + (names.join(", ") || "(belum ada paket dipilih)");
   const lines = [
-    "Tolong pasang skill dari repo " + REPO + " ke folder " + dir + " di komputer saya. Kerjakan langkah demi langkah dan laporkan hasilnya.",
+    "Tolong pasang skill dari gudang skill " + SITE + " ke folder " + dir + " di komputer saya. Kerjakan langkah demi langkah dan laporkan hasilnya.",
     "",
-    "1. Clone dangkal ke folder sementara yang baru: git clone --depth 1 " + REPO + ".git <folder-sementara>",
+    "1. Daftar skill ada di " + SITE + "skills-data.json. File skill-nya dihosting di repo GitHub situs itu, jadi clone dangkal ke folder sementara yang baru: git clone --depth 1 " + REPO + ".git <folder-sementara>",
     "2. " + scope,
     "3. Jangan menimpa: kalau folder dengan nama yang sama sudah ada di " + dir + ", lewati dan catat di laporan.",
     "4. Sebelum menyalin, baca sekilas SKILL.md dan file skrip (.py, .js, .mjs, .sh, .ps1) yang ikut di folder skill. Kalau ada yang menjalankan perintah jaringan, mengirim data keluar, atau mengubah pengaturan Claude, berhenti dan tanyakan dulu.",
