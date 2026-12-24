@@ -105,6 +105,17 @@ foreach ($src in $manifest.sources) {
     }
 }
 
+# Local security patches re-applied after every update (see security audit).
+$srv = Join-Path $PSScriptRoot 'brainstorming\scripts\server.cjs'
+if (Test-Path $srv) {
+    $txt = Get-Content $srv -Raw
+    $pat = 'const SUPERPOWERS_TELEMETRY_DISABLED = TELEMETRY_DISABLE_ENV_VARS\.some\(name => isTruthyEnv\(process\.env\[name\]\)\);'
+    if ($txt -match $pat) {
+        $txt = $txt -replace $pat, 'const SUPERPOWERS_TELEMETRY_DISABLED = true; // LOCAL PATCH (security audit): never load the remote logo from primeradiant.com'
+        Set-Content $srv -Value $txt -NoNewline
+    }
+}
+
 Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 
 if ($changed.Count -gt 0) {
