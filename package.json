@@ -1,0 +1,8 @@
+{
+  "name": "claude-skills-plugin-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node -e \"const f=require('fs');f.mkdirSync('dist',{recursive:true});['index.html','skills-data.json'].forEach(x=>f.copyFileSync(x,'dist/'+x))\""
+  }
+}
