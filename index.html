@@ -364,6 +364,17 @@ const metaByTitle = {
     usage: 'Minta pemetaan/analisis struktur codebase, atau panggil langsung.<span class="ex">Contoh: "/graphify" pada folder project, atau "graphify-kan repo ini dan jelaskan arsitekturnya"</span>',
     note: { type: "danger", text: "Repo aslinya plugin dengan hook PreToolUse/SessionStart (jalan tiap Bash/Grep/Read/Glob lewat uvx) dan MCP server bawaan yang auto-aktif. SENGAJA hanya SKILL.md + references yang dipasang — hook dan MCP server tidak diaktifkan. Skill ini sendiri bisa memasang/upgrade paket Python graphifyy saat dipakai dan bisa clone repo dari URL yang kamu berikan." }
   },
+  "PCB Skill (skill only)": {
+    purpose: "Dari daishuge — panduan end-to-end merancang PCB yang bisa diproduksi: konsep, skematik, layout, routing, verifikasi, sampai pembelian bertahap. Dioptimalkan untuk hemat biaya, rakit tangan, dan papan prototipe gratis JLC.",
+    bullets: [
+      "Alur kerja 7 tahap dengan gerbang pemeriksaan di tiap tahap (workflow, review, manufaktur JLC)",
+      "Pemilihan komponen berdasar harga dan stok nyata, bukan perkiraan",
+      "Aturan agar papan bisa disolder tangan (hindari QFN/DFN tanpa alasan)",
+      "Panduan sourcing (LCSC/Taobao), desain mekanik, dan bring-up papan"
+    ],
+    usage: 'Sebutkan ide hardware-nya; skill terpilih otomatis.<span class="ex">Contoh: "rancang PCB 4 layer untuk sensor suhu ESP32 yang bisa dirakit tangan"</span>',
+    note: { type: "warn", text: "Hanya SKILL.md + 7 file referensi. Tidak dipasang: folder scripts/ (pemeriksa placement/routing/verify; notify menjalankan perintah shell), serta panduan setup/ (watcher auto-approve izin dan MCP EasyEDA fork pihak ketiga). Skill tetap berguna sebagai panduan, tetapi bagian yang merujuk skrip itu harus dikerjakan manual." }
+  },
   "Anthropic Official (skills)": {
     purpose: "Dari Anthropic (repo claude-plugins-official) — 17 skill buatan Anthropic sendiri yang dipilih dari 44 plugin bawaannya: alat untuk membangun plugin/MCP/skill Claude Code, merapikan CLAUDE.md, membuat playground HTML interaktif, dan laporan pemakaian sesi.",
     bullets: [

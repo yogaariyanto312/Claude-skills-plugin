@@ -1264,6 +1264,19 @@
       ]
     },
     {
+      "title": "PCB Skill (skill only)",
+      "repo": "https://github.com/daishuge/pcb-skill",
+      "license": "MIT",
+      "stars": "210",
+      "skills": [
+        {
+          "folder": "pcb",
+          "name": "pcb",
+          "desc": "Design a manufacturable PCB end to end — concept, schematic, layout, routing, verification, and a staged purchase — driven from Claude Code or Codex on the desktop, with EasyEDA Pro over MCP and JLC/LCSC/Taobao in a logged-in browser. Optimises for cost-effectiveness, hand-assembly, and a free prototype board."
+        }
+      ]
+    },
+    {
       "title": "Anthropic Official (skills)",
       "repo": "https://github.com/anthropics/claude-plugins-official",
       "license": "Apache-2.0",

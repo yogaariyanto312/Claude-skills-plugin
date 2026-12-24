@@ -76,7 +76,10 @@
       "name": "mattpocock-skills",
       "repo": "https://github.com/mattpocock/skills.git",
       "mode": "all-subfolders-multi-root",
-      "repoSubpaths": ["skills/engineering", "skills/productivity"],
+      "repoSubpaths": [
+        "skills/engineering",
+        "skills/productivity"
+      ],
       "destPrefix": ""
     },
     {
@@ -101,7 +104,9 @@
       "mode": "all-subfolders",
       "repoSubpath": "skills",
       "destPrefix": "",
-      "renameOnConflict": { "grill-me": "bughunter-grill-me" },
+      "renameOnConflict": {
+        "grill-me": "bughunter-grill-me"
+      },
       "note": "Skills only; the bundled HackerOne MCP server and shell rc modifications were deliberately NOT installed. grill-me is renamed to bughunter-grill-me because mattpocock-skills already ships an unrelated skill of the same name."
     },
     {
@@ -138,6 +143,14 @@
       ],
       "destPrefix": "",
       "note": "Curated first-party skills only (17 of ~44 bundled plugins). NOT installed: plugin hooks (claude-security, hookify, code-modernization, security-guidance, ralph-loop, output styles), MCP configs, LSP configs, commands/agents, ~500 third-party marketplace entries, and skills that need their plugin's agents/hooks or are niche (claude-security, math-proof, hookify, champion-kit, claude-for-manufacturing, cwc-makers, skill-creator/frontend-design already provided elsewhere)."
+    },
+    {
+      "name": "pcb-skill",
+      "repo": "https://github.com/daishuge/pcb-skill.git",
+      "mode": "single",
+      "repoSubpath": "skills/pcb",
+      "dest": "pcb",
+      "note": "Skill file + references only. NOT installed: scripts/ (placement/routing/verify checkers; notify/progress_relay.py runs user-supplied shell commands), setup/ guides (permission auto-approve watcher, third-party EasyEDA MCP fork)."
     }
   ]
 }
